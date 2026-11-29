@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chante — Costa Rica, Dag 7</title>
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 7: Chante. De boomhut uit, de auto in, langs een wegrestaurant naar de Arenal en een knus bed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: deurhout, vulkaanas, mos, warm papier */
+  :root {
+    --ink:          #1a1412;
+    --ink-mid:      #43372f;
+    --ink-soft:     #75685f;
+    --ink-faint:    #b9aea6;
+    --paper:        #f3eee7;
+    --paper-warm:   #ebe4da;
+    --red:          #6e2a1b;
+    --red-pale:     #e6d6cc;
+    --red-deep:     #4a1a10;
+    --ash:          #6b6864;
+    --moss:         #5d7a3c;
+    --stone-pale:   #e4ddd3;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1a1412 0%, #3e2a20 30%, #5d7a3c 70%, #1a1412 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(20,14,12,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(20,14,12,0.45) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(234,213,204,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(234,213,204,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--red-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'C';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 3.5rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--red);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--red); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--red);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--red-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: twee sleutels, één weg ── */
+  .sleutels {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .sleutelrij {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.25rem 0.5rem 1.5rem;
+    border-top: 1px solid var(--red-pale);
+    border-bottom: 1px solid var(--red-pale);
+  }
+
+  .label {
+    position: relative;
+    height: 150px;
+    padding: 2.6rem 0.8rem 0.9rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--red);
+    border-radius: 6px 6px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .label::before {
+    content: '';
+    position: absolute;
+    top: 0.9rem; left: 50%;
+    width: 12px; height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--red);
+    background: var(--paper);
+  }
+
+  .label::after {
+    content: '';
+    position: absolute;
+    top: -26px; left: 50%;
+    width: 1px; height: 33px;
+    background: var(--ink-soft);
+  }
+
+  .label .plek {
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .label .wat {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .label .wanneer {
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .label--oud {
+    transform: rotate(-6deg);
+    opacity: 0.55;
+    border-color: var(--ink-faint);
+  }
+  .label--oud::before { border-color: var(--ink-faint); }
+  .label--oud .wanneer { color: var(--ink-soft); }
+
+  .label--nieuw {
+    transform: rotate(3deg);
+    background: #f6e9e1;
+    animation: wieg 4s ease-in-out infinite;
+    transform-origin: 50% -26px;
+  }
+
+  @keyframes wieg {
+    0%, 100% { transform: rotate(3deg); }
+    50%      { transform: rotate(-2deg); }
+  }
+
+  .weg {
+    position: relative;
+    height: 150px;
+  }
+
+  .weg::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 104px;
+    border-top: 1.5px dashed var(--ash);
+  }
+
+  .halte {
+    position: absolute;
+    top: 0;
+    width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .halte--soda  { left: 30%; }
+  .halte--berg  { left: 70%; }
+
+  .halte .naam {
+    font-family: var(--sans);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    position: absolute;
+    top: 116px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  .soda-dak {
+    position: absolute;
+    top: 80px;
+    width: 30px; height: 18px;
+    margin-left: -15px;
+    left: 0;
+    border: 1px solid var(--ash);
+    border-top: 4px solid var(--ash);
+    background: var(--paper);
+  }
+
+  .kegel {
+    position: absolute;
+    top: 46px;
+    left: -36px;
+    width: 72px; height: 58px;
+    background: var(--ash);
+    clip-path: polygon(50% 0, 58% 6%, 100% 100%, 0 100%, 42% 6%);
+  }
+
+  .kegel-wolk {
+    position: absolute;
+    top: 36px;
+    left: -16px;
+    width: 40px; height: 12px;
+    border-radius: 12px;
+    background: var(--paper-warm);
+    box-shadow: 10px -5px 0 -1px var(--paper-warm);
+  }
+
+  .sleutels figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--red);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--red-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--red-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--red-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--red-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--red-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--red); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 2rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+    .sleutelrij { grid-template-columns: 96px 1fr 96px; gap: 0.4rem; padding-left: 0; padding-right: 0; }
+    .label { padding-left: 0.4rem; padding-right: 0.4rem; }
+    .label .wat { font-size: 1.15rem; }
+    .label .plek, .label .wanneer { letter-spacing: 0.08em; }
+    .kegel { left: -28px; width: 56px; height: 46px; top: 58px; }
+    .kegel-wolk { top: 50px; left: -12px; width: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .label--nieuw { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag7.jpg" alt="Houten deur van een boomhut aan het eind van een loopbrug, naast een bemoste stam, Boca Tapada" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 7 — Costa Rica</span>
+  </div>
+  <div class="hero-date">29 november</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Boca Tapada &rarr; La Fortuna</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">C</span>hante
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaanse straattaal &nbsp;·&nbsp; uitgesproken: "TSJAN-te"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Chante</em> is huis, in de spreektaal van de straat.
+      <em>Me voy pa'l chante:</em> ik ga naar huis. Het zegt niets over
+      muren of een adres. Het is de plek waar je die nacht slaapt.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Een houten deur aan het eind van een loopbrug, een stam vol mos
+        ernaast. Twee nachten was dat ons huis. Vanochtend de tassen gepakt,
+        de sleutel teruggegeven, de boomhut uit.
+      </p>
+      <p>
+        Daarna de auto. Geen boot meer, geen gids die ons meenam. Zelf
+        rijden, zelf de weg zoeken. Halverwege een soda, een wegrestaurant
+        dat er louche uitzag. Thuis zou je doorrijden. Hier stopten we toch.
+      </p>
+      <p>
+        Toen de Arenal. Een kegel die opeens boven het land staat, groter
+        dan je verwacht, en die je de rest van de middag blijft zien.
+      </p>
+      <p>
+        's Avonds een kamer. Klein, een tweepersoonsbed, knus. Geen bos
+        om de muren, wel een dak dat niet beweegt. Een nieuw chante.
+      </p>
+    </div>
+
+    <figure class="sleutels">
+      <div class="sleutelrij" role="img" aria-label="Twee sleutellabels met een weg ertussen. Links een vervaagd label: Boca Tapada, boomhut, ingeleverd. Op de weg een soda en de vulkaan Arenal. Rechts een nieuw label: La Fortuna, kamer, vannacht.">
+        <div class="label label--oud" aria-hidden="true">
+          <span class="plek">Boca Tapada</span>
+          <span class="wat">boomhut</span>
+          <span class="wanneer">ingeleverd</span>
+        </div>
+        <div class="weg" aria-hidden="true">
+          <div class="halte halte--soda"><span class="soda-dak"></span><span class="naam">soda</span></div>
+          <div class="halte halte--berg"><span class="kegel-wolk"></span><span class="kegel"></span><span class="naam">Arenal</span></div>
+        </div>
+        <div class="label label--nieuw" aria-hidden="true">
+          <span class="plek">La Fortuna</span>
+          <span class="wat">kamer</span>
+          <span class="wanneer">vannacht</span>
+        </div>
+      </div>
+      <figcaption>Eén sleutel terug, één sleutel erbij.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Chante is geen adres. Het is waar je tas staat als het donker wordt.
+      Vanochtend was dat een boom, vanavond een kamer onder een vulkaan.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">boomhut</span>
+      <span class="kw">auto</span>
+      <span class="kw">wegrestaurant</span>
+      <span class="kw">vulkaan</span>
+      <span class="kw">Arenal</span>
+      <span class="kw">tweepersoonsbed</span>
+      <span class="kw">knus</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag6-pelo-de-gato.html">&larr; Dag 6</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 7 &nbsp;·&nbsp; 29 november</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
