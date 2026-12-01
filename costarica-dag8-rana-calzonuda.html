@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rana calzonuda — Costa Rica, Dag 8</title>
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 8: Rana calzonuda. Fietsen bij de Arenal, een middag niets, en 's avonds een kikker met een broek aan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: nacht, bladgroen, rood oog, oranje voet, blauwe flank */
+  :root {
+    --ink:          #121611;
+    --ink-mid:      #34402f;
+    --ink-soft:     #677360;
+    --ink-faint:    #adb6a6;
+    --paper:        #f1f2ea;
+    --paper-warm:   #e6e9dc;
+    --red:          #c23a1c;
+    --red-pale:     #efd7cc;
+    --red-deep:     #8f2810;
+    --eye:          #e0401f;
+    --leaf:         #3f9a1e;
+    --flank:        #3f7fc4;
+    --foot:         #f08a1c;
+    --belly:        #f4f1e6;
+    --night:        #0a0d09;
+    --stone-pale:   #e1e5d8;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 45% 55%, #2f7a14 0%, #14330a 45%, #0a0d09 80%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(10,13,9,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(10,13,9,0.45) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 46% 50%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(239,215,204,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(239,215,204,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--red-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'R';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 2.5rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--red);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--red); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--red);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--red-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: kleurenwaaier ── */
+  .waaier {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .waaier-veld {
+    position: relative;
+    height: 300px;
+    background: var(--night);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* lichtkring van een lamp */
+  .waaier-veld::before {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: -40px;
+    width: 520px; height: 420px;
+    margin-left: -260px;
+    background: radial-gradient(ellipse at 50% 70%, rgba(255,252,238,0.16) 0%, rgba(255,252,238,0.05) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .staal {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    width: 54px;
+    height: 240px;
+    margin-left: -27px;
+    border-radius: 4px 4px 2px 2px;
+    background: var(--c);
+    transform-origin: 50% calc(100% - 14px);
+    transform: rotate(0deg);
+    animation: open 1.6s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay: var(--d);
+    box-shadow: 0 0 0 1px rgba(10,13,9,0.35), 0 6px 18px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 0.8rem;
+    transition: translate 0.3s ease;
+  }
+
+  .staal:hover { translate: 0 -8px; }
+
+  /* draaipunt */
+  .staal::after {
+    content: '';
+    position: absolute;
+    bottom: 9px; left: 50%;
+    width: 10px; height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: rgba(10,13,9,0.45);
+  }
+
+  .staal .deel {
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--t);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .staal .deel {
+    margin-top: 0.6rem;
+  }
+
+  .staal .kleur {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--t);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .s1 { --c: var(--eye);   --t: #fff4ee; --r: -60deg; --d: 0.10s; }
+  .s2 { --c: var(--leaf);  --t: #f1f8ea; --r: -30deg; --d: 0.20s; }
+  .s3 { --c: var(--flank); --t: #eef4fb; --r: 0deg;   --d: 0.30s; }
+  .s4 { --c: var(--foot);  --t: #3a1d04; --r: 30deg;  --d: 0.40s; }
+  .s5 { --c: var(--belly); --t: #4a4a40; --r: 60deg;  --d: 0.50s; }
+
+  @keyframes open {
+    to { transform: rotate(var(--r)); }
+  }
+
+  .waaier-label {
+    position: absolute;
+    left: 1.25rem; top: 1rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(241,242,234,0.85);
+    z-index: 2;
+  }
+
+  .waaier-hint {
+    position: absolute;
+    right: 1.25rem; top: 1.25rem;
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(241,242,234,0.55);
+    z-index: 2;
+  }
+
+  .waaier figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--red);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--red-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--red-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--red-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--red-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--red-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--red); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 1.5rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+    .waaier-veld { height: 250px; }
+    .staal { width: 44px; height: 176px; margin-left: -22px; bottom: 20px; }
+    .staal .kleur { font-size: 0.92rem; }
+    .staal .deel { font-size: 0.5rem; }
+    .waaier-label { font-size: 1rem; }
+    .waaier-hint { display: none; }
+    .s1 { --r: -58deg; } .s2 { --r: -29deg; } .s4 { --r: 29deg; } .s5 { --r: 58deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .staal { animation: none; transform: rotate(var(--r)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag8.jpg" alt="Roodoogboomkikker met groene rug, blauwe flanken en oranje voeten op een groot blad, 's nachts, La Fortuna" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 8 — Costa Rica</span>
+  </div>
+  <div class="hero-date">30 november</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">La Fortuna, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">R</span>ana calzonuda
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "RA-na kal-so-NOE-da"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Rana calzonuda</em> is een van de Spaanse namen voor de roodoogboomkikker. Het woord is afgeleid van <em>calzón</em>, broek, en betekent zoiets als de kikker met de broek aan. Wie naar de blauwe dijen en de oranje voeten kijkt, begrijpt waarom.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Vandaag fietsten we. Na dagen van boten, bussen en een auto bepaalden we zelf het tempo, en de Arenal was er weer, de vulkaan die sinds gisteren boven het land staat.
+      </p>
+      <p>
+        Daarna deden we niets. Na een week van vroeg opstaan, overstappen en tassen pakken was dat ook een bezigheid.
+      </p>
+      <p>
+        Toen het donker was, gingen we op kikkerexcursie. Op een groot blad zat een roodoogboomkikker, met een groene rug, blauwe flanken, een witte buik en oranje voeten. Zijn ogen waren zo rood dat ze in het donker bijna leken te gloeien. Hij stond op zijn vier oranje voeten en keek recht in de lens.
+      </p>
+      <p>
+        Twee dagen eerder was het een kleine rode kikker met blauwe poten geweest, die ze hier <em>blue jeans</em> noemen. Nu was het deze, die de kikker met de broek heet. Costa Rica kleedt zijn kikkers aan.
+      </p>
+    </div>
+
+    <figure class="waaier">
+      <div class="waaier-veld" role="img" aria-label="Een kleurenwaaier van vijf stalen op een donkere achtergrond: ogen rood, rug groen, flanken blauw, voeten oranje, buik wit.">
+        <span class="waaier-label" aria-hidden="true">rana calzonuda</span>
+        <span class="waaier-hint" aria-hidden="true">vijf stalen</span>
+        <div class="staal s1" aria-hidden="true"><span class="kleur">rood</span><span class="deel">ogen</span></div>
+        <div class="staal s2" aria-hidden="true"><span class="kleur">groen</span><span class="deel">rug</span></div>
+        <div class="staal s3" aria-hidden="true"><span class="kleur">blauw</span><span class="deel">flanken</span></div>
+        <div class="staal s4" aria-hidden="true"><span class="kleur">oranje</span><span class="deel">voeten</span></div>
+        <div class="staal s5" aria-hidden="true"><span class="kleur">wit</span><span class="deel">buik</span></div>
+      </div>
+      <figcaption>Vijf kleuren, één kikker.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Rana calzonuda past bij deze dag omdat het een naam is waar je om moet lachen, en de dag was net zo licht: een fiets, een vulkaan en een middag zonder plan. Pas in het donker kwam de kleur, op een groot blad, in een broek van blauw en oranje.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">fietsen</span>
+      <span class="kw">Arenal</span>
+      <span class="kw">vulkaan</span>
+      <span class="kw">chillen</span>
+      <span class="kw">kikkerexcursie</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag7-chante.html">&larr; Dag 7</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 8 &nbsp;·&nbsp; 30 november</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
