@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poza — Costa Rica, Dag 10</title>
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 10: Poza. Rustig opstaan, een wandeling naar een kleine waterval en een poel, daarna espresso, zwembad en niets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: schaduw, steen, mos, stil water */
+  :root {
+    --ink:          #121614;
+    --ink-mid:      #36403b;
+    --ink-soft:     #6c7670;
+    --ink-faint:    #aeb5af;
+    --paper:        #f2f1ea;
+    --paper-warm:   #e8e7dd;
+    --rope:         #2f6f66;
+    --rope-pale:    #d3e2dd;
+    --rope-deep:    #1f5049;
+    --plank:        #9aa39c;
+    --canopy:       #18221b;
+    --canopy-mid:   #2c3b2e;
+    --valley:       #4d5e45;
+    --asphalt:      #3d433f;
+    --stone-pale:   #e2e3da;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #2c3b2e 0%, #18221b 55%, #0f1411 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(14,18,15,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(14,18,15,0.45) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(220,229,208,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(220,229,208,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--rope-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'P';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 3rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rope);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--rope);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--rope); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--rope);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--rope-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: rimpels in de poza ── */
+  .poel {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .poel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .rimpel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rimpel 9s ease-out infinite;
+    opacity: 0;
+  }
+
+  .rimpel:nth-of-type(2) { animation-delay: 3s; }
+  .rimpel:nth-of-type(3) { animation-delay: 6s; }
+
+  @keyframes rimpel {
+    0%   { transform: scale(0.08); opacity: 0; }
+    8%   { opacity: 0.85; }
+    100% { transform: scale(1);    opacity: 0; }
+  }
+
+  .val {
+    animation: val 1.6s linear infinite;
+  }
+
+  @keyframes val {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -18; }
+  }
+
+  .rimpel-stil { display: none; }
+
+  .poel figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--rope);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--rope-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--rope-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--rope-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rope-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rope-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--rope); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 2rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .rimpel, .val { animation: none; }
+    .rimpel { display: none; }
+    .rimpel-stil { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag10.jpg" alt="Een beek valt in kleine watervallen over bemoste rotsblokken naar een stille poel, in de schaduw van het bos" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 10 — Costa Rica</span>
+  </div>
+  <div class="hero-date">2 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Rincón de la Vieja, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">P</span>oza
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "PO-sa"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Poza</em>: poel. Het diepe stuk in een rivier, vaak net
+      onder een kleine waterval. Het water valt, draait een rondje
+      en komt tot rust.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Rustig opstaan. Rustig ontbijten.
+      </p>
+      <p>
+        Dan een wandeling. Niet ver. Naar een kleine waterval.
+      </p>
+      <p>
+        Het water komt over de stenen. Grijs, groen, bemost.
+        Een korte val. Dan de poel. Stil en donker.
+      </p>
+      <p>
+        Terug. Espresso. Het zwembad. Lunch.
+        Daarna niets. Bewust niets.
+      </p>
+      <p>
+        Een <em>poza</em>, zeggen ze hier. De plek waar het water na de
+        val tot rust komt. Gisteren bocht na bocht. Vandaag de <em>poza</em>.
+      </p>
+      <p>
+        Door deze dag liep een rivier.
+      </p>
+    </div>
+
+    <figure class="poel">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Een kleine waterval valt tussen twee rotsblokken in een poel. Vanaf het punt waar het water landt, lopen langzaam rimpels uit die verdwijnen in het stille water.">
+        <defs>
+          <linearGradient id="schaduw" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2c3b2e"/>
+            <stop offset="0.5" stop-color="#18221b"/>
+            <stop offset="1" stop-color="#121a15"/>
+          </linearGradient>
+          <radialGradient id="water" cx="0.5" cy="0.35" r="0.7">
+            <stop offset="0" stop-color="#3f5a53"/>
+            <stop offset="1" stop-color="#16211d"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="640" height="300" fill="url(#schaduw)"/>
+
+        <!-- bladerdak -->
+        <path d="M0 0 H640 V46 Q 600 70 560 52 T 480 58 T 400 44 T 320 60 T 240 46 T 160 62 T 80 48 T 0 64 Z" fill="#2c3b2e" opacity="0.8"/>
+        <path d="M0 0 H640 V22 Q 580 40 520 26 T 400 30 T 280 24 T 160 34 T 0 28 Z" fill="#4d5e45" opacity="0.45"/>
+
+        <text x="24" y="96" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="rgba(242,241,234,0.85)">poza</text>
+
+        <!-- rotsblokken met de val ertussen -->
+        <path d="M206 168 Q 214 108 262 96 Q 296 92 304 126 L 306 176 Z" fill="#4a524b"/>
+        <path d="M336 176 L 338 120 Q 350 86 392 98 Q 432 112 438 168 Z" fill="#555e55"/>
+        <path d="M232 112 Q 252 100 276 102" fill="none" stroke="#6f7d5e" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <path d="M356 104 Q 380 96 404 106" fill="none" stroke="#6f7d5e" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- de val -->
+        <rect x="306" y="110" width="30" height="80" fill="rgba(226,236,232,0.18)"/>
+        <g stroke="rgba(242,241,234,0.85)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 10" class="val">
+          <line x1="310" y1="110" x2="310" y2="188"/>
+          <line x1="317" y1="106" x2="317" y2="190"/>
+          <line x1="324" y1="108" x2="324" y2="190"/>
+          <line x1="331" y1="110" x2="331" y2="188"/>
+        </g>
+
+        <!-- de poel -->
+        <ellipse cx="320" cy="222" rx="270" ry="58" fill="url(#water)"/>
+        <ellipse cx="320" cy="222" rx="270" ry="58" fill="none" stroke="rgba(242,241,234,0.12)" stroke-width="1"/>
+
+        <!-- stenen langs de rand -->
+        <g fill="#3d433f">
+          <ellipse cx="62"  cy="262" rx="34" ry="14"/>
+          <ellipse cx="118" cy="282" rx="26" ry="11"/>
+          <ellipse cx="560" cy="270" rx="38" ry="15"/>
+          <ellipse cx="500" cy="288" rx="22" ry="9"/>
+          <ellipse cx="200" cy="292" rx="18" ry="7"/>
+        </g>
+
+        <!-- rimpels vanaf het punt waar het water landt -->
+        <g fill="none" stroke="rgba(242,241,234,0.7)" stroke-width="1.2">
+          <ellipse class="rimpel" cx="321" cy="200" rx="230" ry="44"/>
+          <ellipse class="rimpel" cx="321" cy="200" rx="230" ry="44"/>
+          <ellipse class="rimpel" cx="321" cy="200" rx="230" ry="44"/>
+        </g>
+        <g class="rimpel-stil" fill="none" stroke="rgba(242,241,234,0.45)" stroke-width="1">
+          <ellipse cx="321" cy="200" rx="40"  ry="8"/>
+          <ellipse cx="321" cy="200" rx="110" ry="21"/>
+          <ellipse cx="321" cy="200" rx="200" ry="38"/>
+        </g>
+
+        <g font-family="Jost, system-ui, sans-serif" font-size="13" letter-spacing="2.5" fill="rgba(242,241,234,0.7)">
+          <text x="616" y="96" text-anchor="end">DE VAL</text>
+          <text x="24" y="226">DE POZA</text>
+        </g>
+      </svg>
+      <figcaption>Het water valt. Dan blijft het liggen.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Een dag zonder bochten. Een korte wandeling, een korte val, en
+      daarna stil water. Het water bleef liggen. Wij ook.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">rustig opstaan</span>
+      <span class="kw">ontbijt</span>
+      <span class="kw">wandeling</span>
+      <span class="kw">waterval</span>
+      <span class="kw">poeltje</span>
+      <span class="kw">espresso</span>
+      <span class="kw">zwembad</span>
+      <span class="kw">lunch</span>
+      <span class="kw">relaxen</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag9-puente-de-hamaca.html">&larr; Dag 9</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 10 &nbsp;·&nbsp; 2 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
