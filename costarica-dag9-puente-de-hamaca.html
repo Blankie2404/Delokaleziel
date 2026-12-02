@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Puente de hamaca — Costa Rica, Dag 9</title>
-<meta name="description" content="De Lokale Ziel — Costa Rica, dag 9: Puente de hamaca. De auto, de hangbruggen en een slingerweg naar Rincón de la Vieja.">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 9: Puente de hamaca. De auto, de hangbruggen en een slingerweg vol kuilen naar Rincón de la Vieja, aankomst in het donker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Palet: touw, plank, bladerdak, asfalt */
+  /* Palet: staal, mos, bladerdak, asfalt, nacht */
   :root {
     --ink:          #17140f;
     --ink-mid:      #3e372c;
@@ -20,10 +20,10 @@
     --ink-faint:    #b8ae9f;
     --paper:        #f4f0e7;
     --paper-warm:   #ebe4d6;
-    --rope:         #a0612a;
-    --rope-pale:    #ecdccb;
-    --rope-deep:    #6e3f17;
-    --plank:        #c49a63;
+    --rope:         #4f7a2e;
+    --rope-pale:    #dce5d0;
+    --rope-deep:    #34561c;
+    --plank:        #9aa0a3;
     --canopy:       #1f2e1b;
     --canopy-mid:   #33472b;
     --valley:       #56663f;
@@ -93,7 +93,7 @@
 
   .hero-placeholder svg {
     width: 52px; height: 52px;
-    stroke: rgba(236,220,203,0.6); fill: none; stroke-width: 1.2;
+    stroke: rgba(220,229,208,0.6); fill: none; stroke-width: 1.2;
   }
 
   .hero-placeholder span {
@@ -101,7 +101,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(236,220,203,0.6);
+    color: rgba(220,229,208,0.6);
   }
 
   .hero-meta {
@@ -385,7 +385,7 @@
     </svg>
     <span>Foto volgt</span>
   </div>
-  <img id="hero-img" src="images/cr-dag9.jpg" alt="Hangbrug in het bos, onderweg naar Rincón de la Vieja" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <img id="hero-img" src="images/cr-dag9.jpg" alt="Stalen hangbrug met gaas aan weerszijden en een roosterpad, midden in het regenwoud" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
   <div class="hero-meta">
     <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
     <span class="dag-nr">Dag 9 — Costa Rica</span>
@@ -407,7 +407,7 @@
 
     <p class="idiom-meaning">
       <em>Puente de hamaca</em>: hangbrug. Letterlijk: hangmatbrug.
-      Kabels, planken, niets eronder. Hij hangt tussen twee punten
+      Kabels, een smal pad, niets eronder. Hij hangt tussen twee punten
       en hij wiegt, zoals een <em>hamaca</em> dat doet.
     </p>
   </section>
@@ -418,27 +418,36 @@
         Nieuwe dag. De auto in. La Fortuna achter ons.
       </p>
       <p>
-        Eerst de hangbruggen. Planken onder de voeten, kabels in de hand.
-        Elke stap beweegt mee. De brug geeft, en geeft terug.
+        Eerst de hangbruggen. Een rooster onder de voeten, gaas aan
+        weerszijden. Groen tot in de toppen. Elke stap beweegt mee.
+        De brug geeft, en geeft terug.
       </p>
       <p>
-        Dan de weg naar Rincón. Bocht. Bocht. Bocht. Links, rechts,
-        weer links. Het stuur staat geen moment recht.
+        Dan de weg naar Rincón. Bocht. Bocht. Bocht. En kuilen. Veel
+        kuilen. Links, rechts, eromheen. Het stuur staat geen moment recht.
+      </p>
+      <p>
+        Onderweg werd het donker. Aankomst in het donker.
       </p>
       <p>
         Een <em>puente de hamaca</em>, zeggen ze hier. Een hangmat
-        van touw en hout. De weg deed hetzelfde, maar dan met asfalt.
+        van staal. De weg deed hetzelfde, maar dan met asfalt. En gaten.
       </p>
     </div>
 
     <figure class="doorsnede">
-      <svg viewBox="0 0 640 320" role="img" aria-label="Doorsnede van de dag: bovenin een wiegende hangbrug tussen twee palen, onderin een slingerweg van La Fortuna naar Rincón, met een kleine auto die de bochten volgt.">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Doorsnede van de dag: bovenin een wiegende stalen hangbrug, onderin een slingerweg vol kuilen van La Fortuna naar Rincón, met een kleine auto die de bochten volgt. Naar rechts wordt het donker.">
         <defs>
           <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#2b3d25"/>
             <stop offset="0.45" stop-color="#1f2e1b"/>
             <stop offset="1" stop-color="#3a4a2c"/>
           </linearGradient>
+          <linearGradient id="nacht" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0.35" stop-color="#0b0d0a" stop-opacity="0"/>
+            <stop offset="1" stop-color="#0b0d0a" stop-opacity="0.78"/>
+          </linearGradient>
+          <filter id="gloed" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3"/></filter>
         </defs>
 
         <rect width="640" height="320" fill="url(#lucht)"/>
@@ -450,7 +459,7 @@
         <text x="24" y="34" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="rgba(244,240,231,0.85)">puente de hamaca</text>
 
         <!-- palen -->
-        <g stroke="#6e3f17" stroke-width="5" stroke-linecap="round">
+        <g stroke="#8d9497" stroke-width="5" stroke-linecap="round">
           <line x1="40" y1="48" x2="40" y2="104"/>
           <line x1="600" y1="48" x2="600" y2="104"/>
         </g>
@@ -458,7 +467,7 @@
         <!-- brug -->
         <g class="brug">
           <!-- hangers -->
-          <g stroke="#ecdccb" stroke-width="1" opacity="0.7">
+          <g stroke="#c9ced0" stroke-width="1" opacity="0.75">
             <line x1="96"  y1="74.4"  x2="96"  y2="104.4"/>
             <line x1="152" y1="85.6"  x2="152" y2="115.6"/>
             <line x1="208" y1="93.6"  x2="208" y2="123.6"/>
@@ -470,10 +479,10 @@
             <line x1="544" y1="74.4"  x2="544" y2="104.4"/>
           </g>
           <!-- leuningkabel -->
-          <path d="M40 60 Q 320 140 600 60" fill="none" stroke="#ecdccb" stroke-width="1.6"/>
-          <!-- planken -->
-          <path d="M40 90 Q 320 170 600 90" fill="none" stroke="#c49a63" stroke-width="9" stroke-dasharray="7 3"/>
-          <path d="M40 94.5 Q 320 174.5 600 94.5" fill="none" stroke="#6e3f17" stroke-width="1"/>
+          <path d="M40 60 Q 320 140 600 60" fill="none" stroke="#c9ced0" stroke-width="1.6"/>
+          <!-- roosterpad -->
+          <path d="M40 90 Q 320 170 600 90" fill="none" stroke="#9aa0a3" stroke-width="8" stroke-dasharray="2 1.5"/>
+          <path d="M40 94.5 Q 320 174.5 600 94.5" fill="none" stroke="#5d6467" stroke-width="1"/>
         </g>
 
         <!-- slingerweg -->
@@ -482,28 +491,50 @@
         <path d="M30 272 C 90 202, 130 302, 190 242 S 290 192, 330 247 S 420 302, 470 242 S 560 202, 610 257"
               fill="none" stroke="rgba(244,240,231,0.7)" stroke-width="1.2" stroke-dasharray="6 7"/>
 
+        <!-- kuilen -->
+        <g fill="#14110d" stroke="rgba(244,240,231,0.4)" stroke-width="0.7">
+          <ellipse cx="62" cy="238" rx="4.5" ry="2.4"/>
+          <ellipse cx="118" cy="252" rx="3.6" ry="1.95"/>
+          <ellipse cx="166" cy="257" rx="4.8" ry="2.55"/>
+          <ellipse cx="214" cy="226" rx="3.9" ry="2.1"/>
+          <ellipse cx="262" cy="206" rx="4.5" ry="2.4"/>
+          <ellipse cx="300" cy="220" rx="3.3" ry="1.8"/>
+          <ellipse cx="352" cy="268" rx="5.1" ry="2.7"/>
+          <ellipse cx="398" cy="285" rx="3.9" ry="2.1"/>
+          <ellipse cx="446" cy="262" rx="4.5" ry="2.4"/>
+          <ellipse cx="500" cy="220" rx="3.6" ry="1.95"/>
+          <ellipse cx="548" cy="214" rx="4.8" ry="2.55"/>
+          <ellipse cx="588" cy="238" rx="3.9" ry="2.1"/>
+        </g>
+
+        <!-- het donker valt -->
+        <rect x="0" y="0" width="640" height="320" fill="url(#nacht)"/>
+
         <!-- auto -->
         <g class="auto-rijdt">
-          <circle r="5.5" fill="#a0612a" stroke="#f4f0e7" stroke-width="1.5">
+          <circle r="10" fill="#f2d27a" opacity="0.55" filter="url(#gloed)">
+            <animateMotion dur="9s" repeatCount="indefinite"><mpath href="#weg"/></animateMotion>
+          </circle>
+          <circle r="5.5" fill="#f2d27a" stroke="#f4f0e7" stroke-width="1.5">
             <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
               <mpath href="#weg"/>
             </animateMotion>
           </circle>
         </g>
-        <circle class="auto-stil" cx="610" cy="257" r="5.5" fill="#a0612a" stroke="#f4f0e7" stroke-width="1.5"/>
+        <circle class="auto-stil" cx="610" cy="257" r="5.5" fill="#f2d27a" stroke="#f4f0e7" stroke-width="1.5"/>
 
         <g font-family="Jost, system-ui, sans-serif" font-size="13" letter-spacing="2.5" fill="rgba(244,240,231,0.78)">
           <text x="24" y="302">LA FORTUNA</text>
           <text x="616" y="292" text-anchor="end">RINCÓN</text>
         </g>
       </svg>
-      <figcaption>Boven wiegt de brug. Onder slingert de weg.</figcaption>
+      <figcaption>Boven wiegt de brug. Onder slingert de weg, het donker in.</figcaption>
     </figure>
 
     <blockquote class="reflection">
       Een dag zonder rechte lijn. Eerst te voet, op planken die
-      meegeven. Dan op vier wielen, door bocht na bocht. Vaste grond
-      pas bij aankomst.
+      meegeven. Dan op vier wielen, door bocht na bocht, langs kuil na
+      kuil. Vaste grond pas bij aankomst. In het donker.
     </blockquote>
   </section>
 
@@ -513,6 +544,8 @@
       <span class="kw">auto</span>
       <span class="kw">hangbruggen</span>
       <span class="kw">slingerweg</span>
+      <span class="kw">kuilen</span>
+      <span class="kw">donker</span>
       <span class="kw">Rincón de la Vieja</span>
     </div>
   </section>
