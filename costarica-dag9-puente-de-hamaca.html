@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puente de hamaca — Costa Rica, Dag 9</title>
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 9: Puente de hamaca. De auto, de hangbruggen en een slingerweg naar Rincón de la Vieja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: touw, plank, bladerdak, asfalt */
+  :root {
+    --ink:          #17140f;
+    --ink-mid:      #3e372c;
+    --ink-soft:     #766c5d;
+    --ink-faint:    #b8ae9f;
+    --paper:        #f4f0e7;
+    --paper-warm:   #ebe4d6;
+    --rope:         #a0612a;
+    --rope-pale:    #ecdccb;
+    --rope-deep:    #6e3f17;
+    --plank:        #c49a63;
+    --canopy:       #1f2e1b;
+    --canopy-mid:   #33472b;
+    --valley:       #56663f;
+    --asphalt:      #46423a;
+    --stone-pale:   #e6e0d3;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #2b3d25 0%, #1f2e1b 55%, #14100b 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(20,16,11,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(20,16,11,0.45) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(236,220,203,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(236,220,203,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--rope-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'P';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 3rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rope);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--rope);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--rope); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--rope);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--rope-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: brug boven, weg onder ── */
+  .doorsnede {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .doorsnede svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .brug {
+    transform-box: view-box;
+    transform-origin: 320px 60px;
+    animation: wieg 5.5s ease-in-out infinite;
+  }
+
+  @keyframes wieg {
+    0%, 100% { transform: rotate(-0.45deg) translateY(0); }
+    50%      { transform: rotate(0.45deg)  translateY(2px); }
+  }
+
+  .auto-stil { display: none; }
+
+  .doorsnede figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--rope);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--rope-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--rope-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--rope-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rope-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rope-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--rope); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 2rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .brug { animation: none; }
+    .auto-rijdt { display: none; }
+    .auto-stil { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag9.jpg" alt="Hangbrug in het bos, onderweg naar Rincón de la Vieja" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 9 — Costa Rica</span>
+  </div>
+  <div class="hero-date">1 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Naar Rincón de la Vieja, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">P</span>uente de hamaca
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "PWEN-te de a-MA-ka"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Puente de hamaca</em>: hangbrug. Letterlijk: hangmatbrug.
+      Kabels, planken, niets eronder. Hij hangt tussen twee punten
+      en hij wiegt, zoals een <em>hamaca</em> dat doet.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Nieuwe dag. De auto in. La Fortuna achter ons.
+      </p>
+      <p>
+        Eerst de hangbruggen. Planken onder de voeten, kabels in de hand.
+        Elke stap beweegt mee. De brug geeft, en geeft terug.
+      </p>
+      <p>
+        Dan de weg naar Rincón. Bocht. Bocht. Bocht. Links, rechts,
+        weer links. Het stuur staat geen moment recht.
+      </p>
+      <p>
+        Een <em>puente de hamaca</em>, zeggen ze hier. Een hangmat
+        van touw en hout. De weg deed hetzelfde, maar dan met asfalt.
+      </p>
+    </div>
+
+    <figure class="doorsnede">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Doorsnede van de dag: bovenin een wiegende hangbrug tussen twee palen, onderin een slingerweg van La Fortuna naar Rincón, met een kleine auto die de bochten volgt.">
+        <defs>
+          <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b3d25"/>
+            <stop offset="0.45" stop-color="#1f2e1b"/>
+            <stop offset="1" stop-color="#3a4a2c"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="640" height="320" fill="url(#lucht)"/>
+
+        <!-- boomkruinen achter de brug -->
+        <path d="M0 165 Q 40 140 80 158 T 160 150 T 240 160 T 320 146 T 400 158 T 480 148 T 560 160 T 640 150 V 320 H0 Z" fill="#33472b" opacity="0.65"/>
+        <path d="M0 200 Q 60 180 120 196 T 240 190 T 360 198 T 480 186 T 640 196 V 320 H0 Z" fill="#56663f" opacity="0.55"/>
+
+        <text x="24" y="34" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="rgba(244,240,231,0.85)">puente de hamaca</text>
+
+        <!-- palen -->
+        <g stroke="#6e3f17" stroke-width="5" stroke-linecap="round">
+          <line x1="40" y1="48" x2="40" y2="104"/>
+          <line x1="600" y1="48" x2="600" y2="104"/>
+        </g>
+
+        <!-- brug -->
+        <g class="brug">
+          <!-- hangers -->
+          <g stroke="#ecdccb" stroke-width="1" opacity="0.7">
+            <line x1="96"  y1="74.4"  x2="96"  y2="104.4"/>
+            <line x1="152" y1="85.6"  x2="152" y2="115.6"/>
+            <line x1="208" y1="93.6"  x2="208" y2="123.6"/>
+            <line x1="264" y1="98.4"  x2="264" y2="128.4"/>
+            <line x1="320" y1="100"   x2="320" y2="130"/>
+            <line x1="376" y1="98.4"  x2="376" y2="128.4"/>
+            <line x1="432" y1="93.6"  x2="432" y2="123.6"/>
+            <line x1="488" y1="85.6"  x2="488" y2="115.6"/>
+            <line x1="544" y1="74.4"  x2="544" y2="104.4"/>
+          </g>
+          <!-- leuningkabel -->
+          <path d="M40 60 Q 320 140 600 60" fill="none" stroke="#ecdccb" stroke-width="1.6"/>
+          <!-- planken -->
+          <path d="M40 90 Q 320 170 600 90" fill="none" stroke="#c49a63" stroke-width="9" stroke-dasharray="7 3"/>
+          <path d="M40 94.5 Q 320 174.5 600 94.5" fill="none" stroke="#6e3f17" stroke-width="1"/>
+        </g>
+
+        <!-- slingerweg -->
+        <path id="weg" d="M30 272 C 90 202, 130 302, 190 242 S 290 192, 330 247 S 420 302, 470 242 S 560 202, 610 257"
+              fill="none" stroke="#46423a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 272 C 90 202, 130 302, 190 242 S 290 192, 330 247 S 420 302, 470 242 S 560 202, 610 257"
+              fill="none" stroke="rgba(244,240,231,0.7)" stroke-width="1.2" stroke-dasharray="6 7"/>
+
+        <!-- auto -->
+        <g class="auto-rijdt">
+          <circle r="5.5" fill="#a0612a" stroke="#f4f0e7" stroke-width="1.5">
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#weg"/>
+            </animateMotion>
+          </circle>
+        </g>
+        <circle class="auto-stil" cx="610" cy="257" r="5.5" fill="#a0612a" stroke="#f4f0e7" stroke-width="1.5"/>
+
+        <g font-family="Jost, system-ui, sans-serif" font-size="13" letter-spacing="2.5" fill="rgba(244,240,231,0.78)">
+          <text x="24" y="302">LA FORTUNA</text>
+          <text x="616" y="292" text-anchor="end">RINCÓN</text>
+        </g>
+      </svg>
+      <figcaption>Boven wiegt de brug. Onder slingert de weg.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Een dag zonder rechte lijn. Eerst te voet, op planken die
+      meegeven. Dan op vier wielen, door bocht na bocht. Vaste grond
+      pas bij aankomst.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">auto</span>
+      <span class="kw">hangbruggen</span>
+      <span class="kw">slingerweg</span>
+      <span class="kw">Rincón de la Vieja</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag8-rana-calzonuda.html">&larr; Dag 8</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 9 &nbsp;·&nbsp; 1 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
