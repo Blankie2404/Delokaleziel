@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woordenlijst — De Lokale Ziel</title>
+<meta name="description" content="Alle woorden van De Lokale Ziel op alfabet: Papiamentu, Costaricaans Spaans en Nederlands, met betekenis en de dag waar ze bij horen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Woordenlijst — De Lokale Ziel">
+<meta property="og:description" content="Alle woorden van De Lokale Ziel op alfabet, met betekenis en de dag waar ze bij horen.">
+<meta property="og:url" content="https://www.blankestein.nl/woorden.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #14100d;
+    --ink-mid:   #4a3f36;
+    --ink-soft:  #8a7b70;
+    --ink-faint: #c4b8b0;
+    --paper:     #faf7f2;
+    --paper-2:   #f2ebe0;
+    --line:      #e4dccf;
+    --curacao:   #0ea5b0;
+    --costarica: #1f7a4d;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── KOP ── */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 2.5rem;
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft); text-decoration: none;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+  .masthead { padding: 3rem 0 2rem; }
+
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 8vw, 4.8rem);
+    font-style: italic; font-weight: 300; line-height: 0.95;
+  }
+
+  .lede {
+    font-family: var(--serif); font-size: 1.3rem; line-height: 1.65; color: var(--ink-mid);
+    max-width: 560px; margin-top: 1.5rem;
+  }
+
+  /* ── SIGNATUUR: het alfabet ── */
+  .alpha-bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,247,242,0.94);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .alpha {
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    padding: 0.8rem 0;
+    font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4;
+  }
+  .alpha a, .alpha span { width: 1.5rem; text-align: center; }
+  .alpha span { color: var(--line); }
+  .alpha a { color: var(--ink); text-decoration: none; position: relative; }
+  .alpha a::after {
+    content: ''; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--ink-faint); transform: translateX(-50%);
+  }
+  .alpha a:hover { color: var(--costarica); }
+
+  .filter {
+    display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 0.9rem;
+  }
+  .filter button {
+    font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mid); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 30px; padding: 4px 14px;
+  }
+  .filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .filter button .n { color: var(--ink-faint); margin-left: 4px; }
+  .filter button[aria-pressed="true"] .n { color: var(--ink-faint); }
+
+  /* ── GROEPEN ── */
+  main { padding: 1rem 0 4rem; }
+
+  .group {
+    display: grid; grid-template-columns: 5rem 1fr; gap: 0 1.5rem;
+    padding: 2.25rem 0; border-bottom: 1px solid var(--line);
+  }
+  .group.leeg { display: none; }
+
+  .g-letter {
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: 4.5rem; line-height: 0.8; color: var(--paper-2);
+    -webkit-text-stroke: 1px var(--ink-faint);
+  }
+
+  .group ul { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; }
+
+  .w a {
+    display: block; text-decoration: none; color: inherit;
+    padding-left: 1.1rem; border-left: 2px solid var(--c);
+  }
+  .w[hidden] { display: none; }
+
+  .w-word {
+    display: block;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 1.9rem; line-height: 1.05; color: var(--ink);
+    transition: color 0.2s ease;
+  }
+  .w a:hover .w-word { color: var(--c); }
+
+  .w-meta {
+    display: block; margin: 0.45rem 0 0.35rem;
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .w-meta .dot { color: var(--ink-faint); margin: 0 0.35rem; }
+
+  .w-gloss {
+    display: block;
+    font-family: var(--serif); font-size: 1.12rem; line-height: 1.55; color: var(--ink-mid);
+    max-width: 560px;
+  }
+
+  /* ── VOET ── */
+  .site-footer {
+    border-top: 1px solid var(--line); padding: 2.5rem 0; text-align: center;
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-faint);
+  }
+  .site-footer a { color: var(--ink-soft); text-decoration: none; margin: 0 0.6rem; }
+  .site-footer a:hover { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 1.25rem; }
+    .alpha { font-size: 1rem; }
+    .alpha a, .alpha span { width: 1.15rem; }
+    .group { grid-template-columns: 1fr; gap: 0.5rem; }
+    .g-letter { font-size: 3.2rem; }
+    .w-word { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    Alle reizen
+  </a>
+</div>
+
+<header class="masthead wrap">
+  <p class="eyebrow">De Lokale Ziel &nbsp;·&nbsp; 18 woorden</p>
+  <h1>Woordenlijst</h1>
+  <p class="lede">
+    Elke dag één woord. Hier staan ze allemaal bij elkaar, op alfabet.
+    Papiamentu, Costaricaans Spaans en één keer gewoon Nederlands.
+  </p>
+</header>
+
+<div class="alpha-bar">
+  <div class="wrap">
+    <nav class="alpha" aria-label="Alfabet"><span>A</span><a href="#l-B">B</a><a href="#l-C">C</a><a href="#l-D">D</a><span>E</span><span>F</span><a href="#l-G">G</a><span>H</span><span>I</span><a href="#l-J">J</a><span>K</span><span>L</span><span>M</span><span>N</span><a href="#l-O">O</a><a href="#l-P">P</a><span>Q</span><a href="#l-R">R</a><span>S</span><a href="#l-T">T</a><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></nav>
+    <div class="filter" role="group" aria-label="Filter op reis">
+      <button type="button" data-f="alle" aria-pressed="true">Alle<span class="n">18</span></button>
+      <button type="button" data-f="curacao" aria-pressed="false">Curaçao<span class="n">8</span></button>
+      <button type="button" data-f="costarica" aria-pressed="false">Costa Rica<span class="n">10</span></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="group" id="l-B">
+    <h2 class="g-letter" aria-label="Letter B">B</h2>
+    <ul>
+      <li class="w" data-trip="curacao" style="--c:#00b8a0">
+        <a href="curacao-dag4-bai-buzu.html">
+          <span class="w-word">Bai Buzu</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 4 <span class="dot">·</span> 7 juni</span>
+          <span class="w-gloss">Ga duiken. Een luchtige uitnodiging om onder het oppervlak te kijken.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="curacao" style="--c:#e8602a">
+        <a href="curacao-dag1-bon-korsou.html">
+          <span class="w-word">Bon Kòrsou</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 1 <span class="dot">·</span> 4 juni</span>
+          <span class="w-gloss">Welkom op Curaçao. Je bent er, je hoeft nergens meer heen.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-C">
+    <h2 class="g-letter" aria-label="Letter C">C</h2>
+    <ul>
+      <li class="w" data-trip="costarica" style="--c:#2f6f52">
+        <a href="costarica-dag3-cano.html">
+          <span class="w-word">Caño</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 3 <span class="dot">·</span> 25 november</span>
+          <span class="w-gloss">Smal water dat zich door het bos snijdt. In Spanje een pijp of een tuit.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="costarica" style="--c:#6e2a1b">
+        <a href="costarica-dag7-chante.html">
+          <span class="w-word">Chante</span>
+          <span class="w-meta">Costaricaanse straattaal <span class="dot">·</span> Costa Rica, dag 7 <span class="dot">·</span> 29 november</span>
+          <span class="w-gloss">Huis, in de taal van de straat. De plek waar je die nacht slaapt.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="costarica" style="--c:#6b4128">
+        <a href="costarica-dag4-chorreado.html">
+          <span class="w-word">Chorreado</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 4 <span class="dot">·</span> 26 november</span>
+          <span class="w-gloss">Koffie die langzaam door een stoffen zakje loopt. Van chorrear, druppelen.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-D">
+    <h2 class="g-letter" aria-label="Letter D">D</h2>
+    <ul>
+      <li class="w" data-trip="costarica" style="--c:#b8862e">
+        <a href="costarica-dag1-diay.html">
+          <span class="w-word">Diay</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 1 <span class="dot">·</span> 23 november</span>
+          <span class="w-gloss">Tja, nou ja, wat wil je. Gezegd met de schouders erbij.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="curacao" style="--c:#0078a0">
+        <a href="curacao-dag2-drai-laman.html">
+          <span class="w-word">Drai Laman</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 2 <span class="dot">·</span> 5 juni</span>
+          <span class="w-gloss">Draai de zee. Je naar het water wenden, alsof de zee een gesprekspartner is.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-G">
+    <h2 class="g-letter" aria-label="Letter G">G</h2>
+    <ul>
+      <li class="w" data-trip="costarica" style="--c:#a24a2c">
+        <a href="costarica-dag2-guarumo.html">
+          <span class="w-word">Guarumo</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 2 <span class="dot">·</span> 24 november</span>
+          <span class="w-gloss">De Cecropia. Een boom die als eerste groeit waar ruimte vrijkomt.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-J">
+    <h2 class="g-letter" aria-label="Letter J">J</h2>
+    <ul>
+      <li class="w" data-trip="costarica" style="--c:#9a5f1c">
+        <a href="costarica-dag5-jalon.html">
+          <span class="w-word">Jalón</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 5 <span class="dot">·</span> 27 november</span>
+          <span class="w-gloss">Een lift. Van jalar, trekken: steeds door iemand anders meegenomen.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-O">
+    <h2 class="g-letter" aria-label="Letter O">O</h2>
+    <ul>
+      <li class="w" data-trip="curacao" style="--c:#d43a28">
+        <a href="curacao-dag3-otrabanda.html">
+          <span class="w-word">Otro Banda</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 3 <span class="dot">·</span> 6 juni</span>
+          <span class="w-gloss">De andere kant. De wijk aan de overkant van de Sint Annabaai.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-P">
+    <h2 class="g-letter" aria-label="Letter P">P</h2>
+    <ul>
+      <li class="w" data-trip="curacao" style="--c:#c8920a">
+        <a href="curacao-dag6-pabien.html">
+          <span class="w-word">Pabien</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 6 <span class="dot">·</span> 9 juni</span>
+          <span class="w-gloss">Gefeliciteerd, van harte. Zonder haast en zonder formaliteit.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="curacao" style="--c:#9e4a18">
+        <a href="curacao-dag5-para-pober.html">
+          <span class="w-word">Para Pober</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 5 <span class="dot">·</span> 8 juni</span>
+          <span class="w-gloss">Stop maar, rustig aan. Geen kritiek, een uitnodiging.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="costarica" style="--c:#b8381a">
+        <a href="costarica-dag6-pelo-de-gato.html">
+          <span class="w-word">Pelo de gato</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 6 <span class="dot">·</span> 28 november</span>
+          <span class="w-gloss">Kattenhaar. Motregen die je nauwelijks ziet vallen.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="costarica" style="--c:#2f6f66">
+        <a href="costarica-dag10-poza.html">
+          <span class="w-word">Poza</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 10 <span class="dot">·</span> 2 december</span>
+          <span class="w-gloss">Poel. Het diepe, stille stuk onder een kleine waterval.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="costarica" style="--c:#4f7a2e">
+        <a href="costarica-dag9-puente-de-hamaca.html">
+          <span class="w-word">Puente de hamaca</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 9 <span class="dot">·</span> 1 december</span>
+          <span class="w-gloss">Hangbrug. Letterlijk: hangmatbrug.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-R">
+    <h2 class="g-letter" aria-label="Letter R">R</h2>
+    <ul>
+      <li class="w" data-trip="costarica" style="--c:#c23a1c">
+        <a href="costarica-dag8-rana-calzonuda.html">
+          <span class="w-word">Rana calzonuda</span>
+          <span class="w-meta">Costaricaans Spaans <span class="dot">·</span> Costa Rica, dag 8 <span class="dot">·</span> 30 november</span>
+          <span class="w-gloss">De kikker met de broek aan. De roodoogboomkikker.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="group" id="l-T">
+    <h2 class="g-letter" aria-label="Letter T">T</h2>
+    <ul>
+      <li class="w" data-trip="curacao" style="--c:#d88020">
+        <a href="curacao-dag7-te-awor.html">
+          <span class="w-word">Te Awor</span>
+          <span class="w-meta">Papiamentu <span class="dot">·</span> Curaçao, dag 7 <span class="dot">·</span> 10 juni</span>
+          <span class="w-gloss">Tot nu, tot ziens voor nu. Een afscheid dat de deur openhoudt.</span>
+        </a>
+      </li>
+      <li class="w" data-trip="curacao" style="--c:#3868a8">
+        <a href="amsterdam-dag8-thuiskomen.html">
+          <span class="w-word">Thuiskomen</span>
+          <span class="w-meta">Nederlands <span class="dot">·</span> Amsterdam, dag 8 <span class="dot">·</span> 11 juni</span>
+          <span class="w-gloss">Geen aankomen, maar een toestand. Het overkomt je.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">De reizen</a> · <a href="over.html">Over</a>
+</footer>
+
+<script>
+  (function () {
+    var knoppen = document.querySelectorAll('.filter button');
+    function toon(f) {
+      knoppen.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+      document.querySelectorAll('.w').forEach(function (w) { w.hidden = !(f === 'alle' || w.dataset.trip === f); });
+      document.querySelectorAll('.group').forEach(function (g) {
+        var zichtbaar = g.querySelectorAll('.w:not([hidden])').length > 0;
+        g.classList.toggle('leeg', !zichtbaar);
+        var a = document.querySelector('.alpha a[href="#' + g.id + '"]');
+        if (a) a.style.opacity = zichtbaar ? '' : '0.25';
+      });
+    }
+    knoppen.forEach(function (b) { b.addEventListener('click', function () { toon(b.dataset.f); }); });
+  })();
+</script>
+
+</body>
+</html>

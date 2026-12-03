@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De reis in acht woorden — Curaçao, slot</title>
+<meta name="description" content="De Lokale Ziel — Curaçao, slot: de hele reis in acht woorden, van bon kòrsou tot thuiskomen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="De reis in acht woorden — Curaçao">
+<meta property="og:description" content="De hele reis in acht woorden, van bon kòrsou tot thuiskomen.">
+<meta property="og:url" content="https://www.blankestein.nl/curacao-slot.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/dag7.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #14100d;
+    --ink-mid:   #4a3f36;
+    --ink-soft:  #8a7b70;
+    --ink-faint: #c4b8b0;
+    --paper:     #faf7f2;
+    --paper-2:   #f2ebe0;
+    --line:      #e4dccf;
+    --accent:    #0ea5b0;
+    --accent-deep: #0b7d86;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+  .top {
+    max-width: 1200px; margin: 0 auto; padding: 2rem 2.5rem 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .top .serie { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+  .top .serie a { color: inherit; text-decoration: none; }
+  .top .dag-nr { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-mid); }
+
+  /* ── SIGNATUUR: acht stroken ── */
+  .stroken {
+    max-width: 1200px; margin: 1.5rem auto 0; padding: 0 2.5rem;
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px;
+  }
+  .strook { display: flex; flex-direction: column; text-decoration: none; color: inherit; min-width: 0; }
+  .s-foto {
+    display: block; position: relative; aspect-ratio: 1 / 3.2; overflow: hidden;
+    background: var(--c); border-bottom: 4px solid var(--c);
+  }
+  .s-foto img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(0.85); transition: filter 0.4s ease, transform 0.6s ease;
+  }
+  .strook:hover .s-foto img { filter: saturate(1.05); transform: scale(1.04); }
+  .s-dag {
+    margin-top: 0.8rem; font-family: var(--sans); font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .s-woord {
+    font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.15; color: var(--ink);
+    margin-top: 0.15rem; transition: color 0.2s ease;
+  }
+  .strook:hover .s-woord { color: var(--c); }
+  .s-kort { font-family: var(--serif); font-size: 0.92rem; color: var(--ink-soft); line-height: 1.3; margin-top: 0.2rem; }
+
+  .banden { max-width: 1200px; margin: 2.5rem auto 0; padding: 0 2.5rem; }
+  .banden div { display: flex; height: 3px; }
+  .banden span { flex: 1; }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .idiom-section::before {
+    content: '8';
+    font-family: var(--serif); font-size: 26vw; font-style: italic; font-weight: 300;
+    color: var(--paper-2); position: absolute; right: 2rem; top: -1rem; line-height: 1;
+    pointer-events: none; user-select: none; z-index: 0;
+  }
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-deep); margin-bottom: 2.25rem;
+  }
+  .locatie-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+  .idiom-word {
+    font-family: var(--serif); font-size: clamp(2.8rem, 8vw, 4.8rem);
+    font-weight: 300; font-style: italic; line-height: 0.95; letter-spacing: -0.01em;
+  }
+  .idiom-word .accent { color: var(--accent); }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 3.5rem 0 2rem; }
+  .narrative-text {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.8; max-width: 580px;
+  }
+  .narrative-text p + p { margin-top: 1.5rem; }
+  .narrative-text em { color: var(--accent-deep); }
+
+  .zin {
+    margin: 2.5rem 0; padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.5;
+    color: var(--ink);
+  }
+  .zin span { white-space: nowrap; }
+  .zin .sep { color: var(--ink-faint); padding: 0 0.15em; }
+
+  .reflection {
+    margin: 2.5rem 0 2rem; padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--ink-mid); line-height: 1.65;
+    max-width: 580px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 2.5rem 0; margin-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-serie { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--ink-soft); }
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .footer-nav a {
+    color: var(--ink-soft); text-decoration: none; margin-right: 1rem;
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .footer-nav a:hover { color: var(--accent-deep); }
+  .footer-date { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+
+  @media (max-width: 760px) {
+    .top, .stroken, .banden { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .stroken { grid-template-columns: repeat(4, 1fr); row-gap: 1.75rem; }
+    .s-foto { aspect-ratio: 1 / 1.6; }
+    .page { padding: 0 1.25rem; }
+    .idiom-section::before { font-size: 45vw; }
+    .narrative-text { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strook:hover .s-foto img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="serie"><a href="curacao.html">De Lokale Ziel &nbsp;·&nbsp; Curaçao</a></span>
+  <span class="dag-nr">Slot</span>
+</div>
+
+<nav class="stroken" aria-label="De acht dagen">
+  <a class="strook" href="curacao-dag1-bon-korsou.html" style="--c:#e8602a">
+    <span class="s-foto"><img src="images/dag1.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 1</span>
+    <span class="s-woord">Bon Kòrsou</span>
+    <span class="s-kort">welkom</span>
+  </a>
+  <a class="strook" href="curacao-dag2-drai-laman.html" style="--c:#0078a0">
+    <span class="s-foto"><img src="images/dag2.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 2</span>
+    <span class="s-woord">Drai Laman</span>
+    <span class="s-kort">draai de zee</span>
+  </a>
+  <a class="strook" href="curacao-dag3-otrabanda.html" style="--c:#d43a28">
+    <span class="s-foto"><img src="images/dag3.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 3</span>
+    <span class="s-woord">Otro Banda</span>
+    <span class="s-kort">de andere kant</span>
+  </a>
+  <a class="strook" href="curacao-dag4-bai-buzu.html" style="--c:#00b8a0">
+    <span class="s-foto"><img src="images/dag4.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 4</span>
+    <span class="s-woord">Bai Buzu</span>
+    <span class="s-kort">ga duiken</span>
+  </a>
+  <a class="strook" href="curacao-dag5-para-pober.html" style="--c:#9e4a18">
+    <span class="s-foto"><img src="images/dag5.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 5</span>
+    <span class="s-woord">Para Pober</span>
+    <span class="s-kort">rustig aan</span>
+  </a>
+  <a class="strook" href="curacao-dag6-pabien.html" style="--c:#c8920a">
+    <span class="s-foto"><img src="images/dag6.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 6</span>
+    <span class="s-woord">Pabien</span>
+    <span class="s-kort">van harte</span>
+  </a>
+  <a class="strook" href="curacao-dag7-te-awor.html" style="--c:#d88020">
+    <span class="s-foto"><img src="images/dag7.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 7</span>
+    <span class="s-woord">Te Awor</span>
+    <span class="s-kort">tot nu</span>
+  </a>
+  <a class="strook" href="amsterdam-dag8-thuiskomen.html" style="--c:#3868a8">
+    <span class="s-foto"><img src="images/dag8.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="s-dag">Dag 8</span>
+    <span class="s-woord">Thuiskomen</span>
+    <span class="s-kort">thuis</span>
+  </a>
+</nav>
+
+<div class="banden" aria-hidden="true"><div><span style="background:#e8602a"></span><span style="background:#0078a0"></span><span style="background:#d43a28"></span><span style="background:#00b8a0"></span><span style="background:#9e4a18"></span><span style="background:#c8920a"></span><span style="background:#d88020"></span><span style="background:#3868a8"></span></div></div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Curaçao en Amsterdam &nbsp;·&nbsp; 4 – 11 juni</div>
+    <h1 class="idiom-word"><span class="accent">D</span>e reis in acht woorden</h1>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>Acht dagen. Acht woorden.</p>
+      <p>Lees ze los en het zijn acht dagen.
+        Lees ze achter elkaar en het wordt één zin.</p>
+    </div>
+
+    <p class="zin">
+      <span>Welkom.</span> <span>Draai je naar de zee.</span> <span>Kijk aan de andere kant.</span>
+      <span>Ga duiken.</span> <span>Rustig aan.</span> <span>Van harte.</span> <span>Tot nu.</span>
+      <span class="sep">—</span> <span>Thuis.</span>
+    </p>
+
+    <div class="narrative-text">
+      <p>Zeven woorden Papiamentu. Eén woord Nederlands.
+        Dat laatste woord heeft geen uitleg nodig.</p>
+    </div>
+
+    <blockquote class="reflection">
+      Het begon met <em>bon kòrsou</em> en eindigde met thuiskomen.
+      Twee keer welkom, in twee talen.
+    </blockquote>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="curacao.html">De Lokale Ziel &mdash; Curaçao</a></span>
+    <span class="footer-nav"><a href="amsterdam-dag8-thuiskomen.html">&larr; Dag 8</a><a href="woorden.html">Woordenlijst</a></span>
+    <span class="footer-date">Curaçao &nbsp;·&nbsp; Slot</span>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -246,6 +246,9 @@
   .route-key .k-todo { border-top: 1.4px dashed var(--ink-faint); }
   @keyframes hier { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(3); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .route-map .here-pulse { animation: none; } }
+  .site-footer a { color: var(--ink-soft); text-decoration: none; margin: 0 0.6rem; }
+  .site-footer a:hover { color: var(--ink); }
+  .site-footer .links { display: block; margin-top: 0.6rem; font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -475,6 +478,7 @@
 
 <footer class="site-footer">
   De Lokale Ziel &mdash; reizen in woorden
+  <span class="links"><a href="index.html">De reizen</a>·<a href="woorden.html">Woordenlijst</a>·<a href="over.html">Over</a></span>
 </footer>
 
 </body>

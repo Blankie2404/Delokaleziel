@@ -340,6 +340,12 @@
   @media (prefers-reduced-motion: reduce) {
     .trip:hover .trip-cover img { transform: none; }
   }
+  .site-footer a { color: var(--ink-soft); text-decoration: none; margin: 0 0.6rem; }
+  .site-footer a:hover { color: var(--ink); }
+  .site-footer .links { display: block; margin-top: 0.6rem; font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .site-nav { margin-top: 1.5rem; display: flex; gap: 1.5rem; }
+  .site-nav a { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink-mid); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .site-nav a:hover { color: var(--ink); border-color: var(--ink-faint); }
 </style>
 </head>
 <body>
@@ -347,6 +353,7 @@
 <header class="masthead wrap">
   <h1 class="brand">De Lokale Ziel</h1>
   <p class="brand-sub">Reisblogs in woorden &nbsp;·&nbsp; één foto &nbsp;·&nbsp; één woord &nbsp;·&nbsp; de ziel van de dag</p>
+  <nav class="site-nav"><a href="woorden.html">Woordenlijst</a><a href="over.html">Over</a></nav>
 </header>
 
 <section class="intro wrap">
@@ -471,6 +478,7 @@
 
 <footer class="site-footer">
   De Lokale Ziel &mdash; reizen in woorden
+  <span class="links"><a href="index.html">De reizen</a>·<a href="woorden.html">Woordenlijst</a>·<a href="over.html">Over</a></span>
 </footer>
 
 </body>

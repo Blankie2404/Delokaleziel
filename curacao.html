@@ -267,6 +267,16 @@
     .day:hover { transform: none; }
     .day:hover .day-photo img { transform: none; }
   }
+  .site-footer a { color: var(--ink-soft); text-decoration: none; margin: 0 0.6rem; }
+  .site-footer a:hover { color: var(--ink); }
+  .site-footer .links { display: block; margin-top: 0.6rem; font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .slot { display: block; margin: 3rem 0 4rem; padding: 2.25rem 0 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .slot-label { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+  .slot-titel { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin: 0.4rem 0 1rem; }
+  .slot-banden { display: flex; height: 3px; max-width: 420px; margin-bottom: 1rem; }
+  .slot-banden span { flex: 1; }
+  .slot-go { font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .slot:hover .slot-go, .slot:hover .slot-titel { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -409,10 +419,18 @@
     <span class="day-go">Lees entry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
 
+  <a class="slot" href="curacao-slot.html">
+    <span class="slot-label">Slot</span>
+    <span class="slot-titel">De reis in acht woorden</span>
+    <span class="slot-banden" aria-hidden="true"><span style="background:#e8602a"></span><span style="background:#0078a0"></span><span style="background:#d43a28"></span><span style="background:#00b8a0"></span><span style="background:#9e4a18"></span><span style="background:#c8920a"></span><span style="background:#d88020"></span><span style="background:#3868a8"></span></span>
+    <span class="slot-go">Lees het slot &rarr;</span>
+  </a>
+
 </main>
 
 <footer class="site-footer">
   De Lokale Ziel &mdash; reizen in woorden
+  <span class="links"><a href="index.html">De reizen</a>·<a href="woorden.html">Woordenlijst</a>·<a href="over.html">Over</a></span>
 </footer>
 
 </body>

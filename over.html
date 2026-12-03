@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Over — De Lokale Ziel</title>
+<meta name="description" content="Over De Lokale Ziel: een reisblog waarin elke dag wordt samengevat in één lokaal woord, één foto en een korte tekst.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Over — De Lokale Ziel">
+<meta property="og:description" content="Een reisblog waarin elke dag wordt samengevat in één lokaal woord, één foto en een korte tekst.">
+<meta property="og:url" content="https://www.blankestein.nl/over.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/dag2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #14100d;
+    --ink-mid:   #4a3f36;
+    --ink-soft:  #8a7b70;
+    --ink-faint: #c4b8b0;
+    --paper:     #faf7f2;
+    --paper-2:   #f2ebe0;
+    --line:      #e4dccf;
+    --curacao:   #0ea5b0;
+    --costarica: #1f7a4d;
+    --accent:    #a24a2c;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 2.5rem;
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft); text-decoration: none;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+  /* ── KOP met grote achtergrondletter ── */
+  .masthead {
+    padding: 3rem 0 3rem; border-bottom: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .masthead::before {
+    content: 'O';
+    position: absolute; right: 1rem; top: -1rem;
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: 16rem; line-height: 1; color: var(--paper-2);
+    pointer-events: none; user-select: none; z-index: 0;
+  }
+  .masthead > * { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem;
+  }
+  .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+  h1 {
+    font-family: var(--serif); font-size: clamp(2.8rem, 8vw, 4.8rem);
+    font-style: italic; font-weight: 300; line-height: 0.95;
+  }
+
+  .lede {
+    font-family: var(--serif); font-size: 1.35rem; line-height: 1.65; color: var(--ink-mid);
+    max-width: 560px; margin-top: 1.75rem;
+  }
+  .lede em { color: var(--ink); }
+
+  section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+
+  h2 {
+    font-family: var(--sans); font-size: 0.62rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 1.5rem;
+  }
+
+  .prose p {
+    font-family: var(--serif); font-size: 1.22rem; line-height: 1.75; color: var(--ink);
+    max-width: 580px;
+  }
+  .prose p + p { margin-top: 1.25rem; }
+  .prose em { color: var(--accent); }
+
+  /* ── SIGNATUUR: anatomie van een dag ── */
+  .anatomie {
+    display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 2.5rem; align-items: start;
+  }
+
+  .pagina {
+    border: 1px solid var(--ink-faint); background: #fff;
+    display: flex; flex-direction: column;
+    box-shadow: 6px 6px 0 var(--paper-2);
+  }
+  .pagina > div {
+    position: relative; border-bottom: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: flex-end; padding: 0 10px;
+  }
+  .pagina > div:last-child { border-bottom: none; }
+  .pagina .nr {
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--accent);
+  }
+  .z-foto   { height: 130px; background: linear-gradient(160deg, #6f7d5e 0%, #2c3b2e 100%); border-bottom: none !important; }
+  .z-foto .nr { color: rgba(255,255,255,0.9); }
+  .z-woord  { height: 74px; justify-content: space-between !important; }
+  .z-woord i { font-family: var(--serif); font-size: 1.9rem; font-weight: 300; color: var(--ink); line-height: 1; }
+  .z-tekst  { height: 86px; flex-direction: column; align-items: stretch !important; justify-content: center !important; gap: 6px; }
+  .z-tekst span { display: block; height: 3px; background: var(--line); border-radius: 2px; }
+  .z-tekst span:nth-child(2) { width: 85%; }
+  .z-tekst span:nth-child(3) { width: 60%; }
+  .z-tekst .nr { position: absolute; right: 10px; top: 6px; }
+  .z-sig    { height: 62px; justify-content: center !important; }
+  .z-sig svg { width: 70%; height: 30px; }
+  .z-sig .nr { position: absolute; right: 10px; }
+  .z-kern   { height: 40px; justify-content: flex-start !important; gap: 5px; }
+  .z-kern b { display: inline-block; width: 26px; height: 10px; border: 1px solid var(--line); border-radius: 10px; }
+  .z-kern .nr { margin-left: auto; }
+
+  .legenda { list-style: none; counter-reset: n; }
+  .legenda li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.5rem; padding: 0.35rem 0 1rem; }
+  .legenda .nr { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--accent); line-height: 1.4; }
+  .legenda strong {
+    display: block; font-family: var(--sans); font-weight: 400; font-size: 0.66rem;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+  }
+  .legenda span { font-family: var(--serif); font-size: 1.1rem; line-height: 1.55; color: var(--ink-mid); }
+
+  /* ── REIZEN ── */
+  .reizen { list-style: none; }
+  .reizen a {
+    display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 1rem; align-items: baseline;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+  }
+  .reizen li:last-child a { border-bottom: none; }
+  .reizen .num { font-family: var(--serif); font-style: italic; color: var(--ink-faint); font-size: 1.2rem; text-align: right; }
+  .reizen .naam { font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.2; }
+  .reizen a:hover .naam { color: var(--c); }
+  .reizen .meta { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .site-footer {
+    padding: 2.5rem 0; text-align: center;
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-faint);
+  }
+  .site-footer a { color: var(--ink-soft); text-decoration: none; margin: 0 0.6rem; }
+  .site-footer a:hover { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 1.25rem; }
+    .masthead::before { font-size: 11rem; }
+    .anatomie { grid-template-columns: 1fr; }
+    .pagina { max-width: 260px; }
+    .reizen a { grid-template-columns: 2rem 1fr; }
+    .reizen .meta { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    Alle reizen
+  </a>
+</div>
+
+<header class="masthead wrap">
+  <p class="eyebrow">Over</p>
+  <h1>De Lokale Ziel</h1>
+  <p class="lede">
+    Een reisdag valt niet samen te vatten in een route.
+    Wel in <em>één woord</em>: iets wat een local zegt, een naam
+    voor iets wat je die dag zag, een uitdrukking die je nergens anders hoort.
+  </p>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Het idee</h2>
+    <div class="prose">
+      <p>
+        Elke dag van een reis krijgt één woord uit de taal van de plek.
+        Het woord vat de dag niet samen. Het opent hem. Achter <em>chorreado</em>
+        zit koffie, en ook een middag regen. Achter <em>pelo de gato</em> zit motregen,
+        en ook een kikker van twee centimeter.
+      </p>
+      <p>
+        Geen route, geen lijst met bezienswaardigheden, geen superlatieven.
+        Wat er gebeurde, wat er te zien was, en het woord dat erbij hoort.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hoe een dag eruitziet</h2>
+    <div class="anatomie">
+      <div class="pagina" aria-hidden="true">
+        <div class="z-foto"><span class="nr">1</span></div>
+        <div class="z-woord"><i>Poza</i><span class="nr">2</span></div>
+        <div class="z-tekst"><span></span><span></span><span></span><span class="nr">3</span></div>
+        <div class="z-sig">
+          <svg viewBox="0 0 140 30"><g fill="none" stroke="#a24a2c" stroke-width="1"><ellipse cx="70" cy="15" rx="12" ry="4"/><ellipse cx="70" cy="15" rx="34" ry="9" opacity="0.6"/><ellipse cx="70" cy="15" rx="62" ry="13" opacity="0.3"/></g></svg>
+          <span class="nr">4</span>
+        </div>
+        <div class="z-kern"><b></b><b></b><b></b><span class="nr">5</span></div>
+      </div>
+      <ol class="legenda">
+        <li><span class="nr">1</span><div><strong>Eén foto</strong><span>Over de hele breedte. Geen album.</span></div></li>
+        <li><span class="nr">2</span><div><strong>Het woord</strong><span>Met de taal, de uitspraak en wat het betekent.</span></div></li>
+        <li><span class="nr">3</span><div><strong>De dag</strong><span>Korte zinnen. Wat er gebeurde en wat er bleef hangen.</span></div></li>
+        <li><span class="nr">4</span><div><strong>Een eigen beeld</strong><span>Elke dag krijgt een element dat nergens anders terugkomt: een koffiefilter als tijdlijn, een doorsnede van een oever, rimpels in een poel.</span></div></li>
+        <li><span class="nr">5</span><div><strong>Kernwoorden</strong><span>De dag in losse woorden, zoals hij in het notitieboekje stond.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wie</h2>
+    <div class="prose">
+      <p>
+        De Lokale Ziel is van Frank. Hij reist, maakt de foto's en houdt per dag
+        bij wat er gebeurde en wat bleef hangen. Daaruit ontstaat de pagina.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>De reizen</h2>
+    <ul class="reizen">
+      <li><a href="curacao.html" style="--c: var(--curacao)"><span class="num">I</span><span class="naam">Curaçao</span><span class="meta">8 dagen · juni</span></a></li>
+      <li><a href="costa-rica.html" style="--c: var(--costarica)"><span class="num">II</span><span class="naam">Costa Rica</span><span class="meta">Onderweg · nov – dec</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">De reizen</a> · <a href="woorden.html">Woordenlijst</a>
+</footer>
+
+</body>
+</html>
