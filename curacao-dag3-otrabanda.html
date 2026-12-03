@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Otro Banda — Curaçao, Dag 3</title>
+<meta name="description" content="De Lokale Ziel — Curaçao, Dag 3: Otro Banda. De wijk aan de andere oever van de Sint Annabaai — letterlijk otro banda, de andere kant.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Otro Banda — Curaçao, Dag 3">
+<meta property="og:description" content="De Lokale Ziel — Curaçao, Dag 3: Otro Banda. De wijk aan de andere oever van de Sint Annabaai — letterlijk otro banda, de andere kant.">
+<meta property="og:url" content="https://www.blankestein.nl/curacao-dag3-otrabanda.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/dag3.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -415,6 +427,9 @@
   @media (prefers-reduced-motion: reduce) {
     .hero:hover img { transform: none; }
   }
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--ink-faint); }
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -431,7 +446,7 @@
   </div>
   <img id="hero-img" src="images/dag3.jpg" alt="Curaçao, dag 3" style="display:none;" onload="this.style.display='block';document.getElementById('placeholder').style.display='none';">
   <div class="hero-meta">
-    <span class="serie">De Lokale Ziel</span>
+    <span class="serie"><a href="curacao.html" style="color:inherit;text-decoration:none">De Lokale Ziel</a></span>
     <span class="dag-nr">Dag 3 — Curaçao</span>
   </div>
   <div class="hero-date">6 juni</div>
@@ -500,7 +515,8 @@
   </section>
 
   <footer>
-    <span class="footer-serie">De Lokale Ziel &mdash; een reisblog</span>
+    <span class="footer-serie"><a href="curacao.html">De Lokale Ziel &mdash; Curaçao</a></span>
+    <span class="footer-nav"><a href="curacao-dag2-drai-laman.html">&larr; Dag 2</a><a href="curacao-dag4-bai-buzu.html">Dag 4 &rarr;</a></span>
     <span class="footer-date">Curaçao &nbsp;·&nbsp; Dag 3 &nbsp;·&nbsp; 6 juni</span>
   </footer>
 
