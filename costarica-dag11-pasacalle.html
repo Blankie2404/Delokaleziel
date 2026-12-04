@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasacalle — Costa Rica, Dag 11</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Pasacalle — Costa Rica, Dag 11">
+<meta property="og:description" content="De Lokale Ziel — Costa Rica, dag 11: Pasacalle. Een lange slingerweg door het groen naar Monteverde, en 's avonds Monteverde Brilla: lampjes, muziek, de Kerstman en de Grinch.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-dag11-pasacalle.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 11: Pasacalle. Een lange slingerweg door het groen naar Monteverde, en 's avonds Monteverde Brilla: lampjes, muziek, de Kerstman en de Grinch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: groene heuvels, avond, kerstrood, lampjes */
+  :root {
+    --ink:          #15171c;
+    --ink-mid:      #3a3d45;
+    --ink-soft:     #6e7079;
+    --ink-faint:    #b0b1b6;
+    --paper:        #f4f1ea;
+    --paper-warm:   #ebe6dc;
+    --rope:         #b0283a;
+    --rope-pale:    #ecd8d6;
+    --rope-deep:    #851c2b;
+    --night:        #141924;
+    --hill:         #4f6b3f;
+    --stone-pale:   #ece2dc;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #232a38 0%, #141924 55%, #0c0f15 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(12,14,20,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(12,14,20,0.45) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% 55%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(220,229,208,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(220,229,208,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--rope-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'P';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 3rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rope);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--rope);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--rope); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--rope);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--rope-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: van slingerweg naar slinger ── */
+  .slinger {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .slinger svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .lamp { animation: lamp 2.4s ease-in-out infinite; }
+  .lamp-2 { animation-delay: 0.6s; }
+  .lamp-3 { animation-delay: 1.2s; }
+  .lamp-4 { animation-delay: 1.8s; }
+
+  @keyframes lamp {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+  }
+
+  .slinger figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--rope);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--rope-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--rope-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--rope-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rope-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rope-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--rope); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 2rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .lamp { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag11.jpg" alt="Een rode buggy van Bomberos Costa Rica, behangen met gekleurde lampjes en groen, rijdt in de avondoptocht; achterin de Kerstman" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 11 — Costa Rica</span>
+  </div>
+  <div class="hero-date">3 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Monteverde, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">P</span>asacalle
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "pa-sa-KA-je"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Pasacalle</em>: optocht met muziek door de straat. Van
+      <em>pasar</em>, voorbijgaan, en <em>calle</em>, straat.
+      De straat trekt voorbij. Jij blijft staan.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Een lange weg. Slingerend. Omhoog, omlaag, en weer omhoog.
+      </p>
+      <p>
+        Groen links. Groen rechts. Na elke bocht opnieuw groen.
+      </p>
+      <p>
+        Dan Monteverde. Het wordt donker en het dorp gaat aan.
+      </p>
+      <p>
+        Monteverde Brilla. Muziek. Lampjes op alles wat rijdt.
+        De brandweer in rood en groen, met de Kerstman achterin.
+        En ergens de Grinch.
+      </p>
+      <p>
+        Een <em>pasacalle</em>, zeggen ze hier. De straat die voorbijtrekt.
+        Overdag trokken wij over de weg. 's Avonds trok de weg langs ons.
+      </p>
+      <p>
+        Overdag een slingerweg. 's Avonds een slinger.
+      </p>
+    </div>
+
+    <figure class="slinger">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Een weg slingert omhoog en omlaag door groene heuvels. Halverwege wordt het avond en verandert dezelfde slingerende lijn in een lichtsnoer met rode, gele, groene en blauwe lampjes.">
+        <defs>
+          <linearGradient id="dagnacht" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"    stop-color="#e2e7d6"/>
+            <stop offset="0.42" stop-color="#cdd6be"/>
+            <stop offset="0.58" stop-color="#2a3140"/>
+            <stop offset="1"    stop-color="#141924"/>
+          </linearGradient>
+          <path id="weg" d="M -10 200 C 30 200 50 110 90 110 S 140 190 180 180 S 230 80 270 85 S 320 170 360 160 S 410 70 450 80 S 500 180 540 170 S 600 100 650 110"/>
+          <clipPath id="links"><rect x="0" y="0" width="320" height="260"/></clipPath>
+          <clipPath id="rechts"><rect x="320" y="0" width="320" height="260"/></clipPath>
+        </defs>
+
+        <rect width="640" height="260" fill="url(#dagnacht)"/>
+
+        <!-- overdag: heuvels en de slingerweg -->
+        <g clip-path="url(#links)">
+          <path d="M0 260 V214 Q 60 176 120 204 T 240 196 T 340 214 V260 Z" fill="#4f6b3f" opacity="0.45"/>
+          <path d="M0 260 V236 Q 80 212 160 232 T 340 232 V260 Z" fill="#4f6b3f" opacity="0.6"/>
+          <use href="#weg" fill="none" stroke="#3a3d45" stroke-width="9" stroke-linecap="round"/>
+          <use href="#weg" fill="none" stroke="#f4f1ea" stroke-width="1.2" stroke-dasharray="6 7"/>
+        </g>
+
+        <!-- 's avonds: dezelfde lijn, nu een lichtsnoer -->
+        <g clip-path="url(#rechts)">
+          <g fill="rgba(244,241,234,0.6)">
+            <circle cx="372" cy="36" r="1"/><circle cx="430" cy="22" r="1.2"/>
+            <circle cx="498" cy="44" r="0.9"/><circle cx="560" cy="28" r="1.1"/>
+            <circle cx="604" cy="58" r="0.9"/>
+          </g>
+          <use href="#weg" fill="none" stroke="rgba(244,241,234,0.28)" stroke-width="1"/>
+          <g fill="none" stroke-linecap="round">
+            <use class="lamp lamp-1" href="#weg" stroke="#e4473f" stroke-width="8" stroke-dasharray="0 64" stroke-dashoffset="0"/>
+            <use class="lamp lamp-2" href="#weg" stroke="#f2c14e" stroke-width="8" stroke-dasharray="0 64" stroke-dashoffset="-16"/>
+            <use class="lamp lamp-3" href="#weg" stroke="#3fae6a" stroke-width="8" stroke-dasharray="0 64" stroke-dashoffset="-32"/>
+            <use class="lamp lamp-4" href="#weg" stroke="#4f8fe0" stroke-width="8" stroke-dasharray="0 64" stroke-dashoffset="-48"/>
+          </g>
+        </g>
+
+        <g font-family="Jost, system-ui, sans-serif" font-size="12" letter-spacing="2.5">
+          <text x="24" y="34" fill="rgba(58,61,69,0.75)">OVERDAG</text>
+          <text x="616" y="34" text-anchor="end" fill="rgba(244,241,234,0.75)">'S AVONDS</text>
+          <text x="24" y="246" fill="rgba(244,241,234,0.9)">RINCÓN DE LA VIEJA</text>
+          <text x="616" y="246" text-anchor="end" fill="rgba(244,241,234,0.75)">MONTEVERDE</text>
+        </g>
+        <text x="616" y="62" text-anchor="end" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="rgba(244,241,234,0.85)">pasacalle</text>
+      </svg>
+      <figcaption>Dezelfde slinger. Andere stroom.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Eerst bochten, dan lampjes. Eerst reden wij, toen keken wij.
+      De Grinch was er ook. Kerst heeft hij laten staan.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">slingerweg</span>
+      <span class="kw">omhoog en omlaag</span>
+      <span class="kw">groen</span>
+      <span class="kw">Monteverde Brilla</span>
+      <span class="kw">optocht</span>
+      <span class="kw">lampjes</span>
+      <span class="kw">brandweer</span>
+      <span class="kw">Kerstman</span>
+      <span class="kw">Grinch</span>
+      <span class="kw">muziek</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag10-poza.html">&larr; Dag 10</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 11 &nbsp;·&nbsp; 3 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
