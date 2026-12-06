@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bochorno — Costa Rica, Dag 14</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Bochorno — Costa Rica, Dag 14">
+<meta property="og:description" content="De Lokale Ziel — Costa Rica, dag 14: Bochorno. Manuel Antonio, parkeerboeven, drukkende hitte, een luiaard, het zwembad en kipvingers.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-dag14-bochorno.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag14.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 14: Bochorno. Manuel Antonio, parkeerboeven, drukkende hitte, een luiaard, het zwembad en kipvingers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: broeierige hitte, blos, nat groen */
+  :root {
+    --ink:          #1f1712;
+    --ink-mid:      #4a3a30;
+    --ink-soft:     #7d6b5f;
+    --ink-faint:    #bfb1a6;
+    --paper:        #f6f0e7;
+    --paper-warm:   #ede3d4;
+    --croc:         #b4482a;
+    --croc-pale:    #f0d9cc;
+    --croc-deep:    #7e2c16;
+    --slate:        #8a5a3c;
+    --haze:         #d9a37a;
+    --stone-pale:   #eee3d6;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #6a8150 0%, #34482a 55%, #1b2616 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(22,30,16,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(22,30,16,0.4) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 40%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(228,232,230,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(228,232,230,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--croc-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'B';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 1rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--slate);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--croc); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--croc);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--croc-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: de thermometer ── */
+  .kwikstand {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .kwikstand svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .kwikstand .buis { fill: var(--paper); stroke: var(--ink-faint); stroke-width: 1.2; }
+  .kwikstand .bol { fill: var(--croc); }
+  .kwikstand .kwik {
+    fill: url(#kwikkleur);
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: stijgen 9s ease-in-out infinite;
+  }
+
+  @keyframes stijgen {
+    0%   { transform: scaleX(0.04); }
+    55%  { transform: scaleX(1); }
+    85%  { transform: scaleX(1); }
+    100% { transform: scaleX(0.04); }
+  }
+
+  .kwikstand .streep { stroke: var(--ink-faint); stroke-width: 1; }
+  .kwikstand .graad { font-family: var(--sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; fill: var(--ink-soft); }
+  .kwikstand .zin { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21px; fill: var(--ink); }
+  .kwikstand .zin-top { fill: var(--croc-deep); }
+
+  .kwikstand .trilling { fill: none; stroke: var(--haze); stroke-width: 1.2; stroke-linecap: round; opacity: 0; animation: trillen 4s ease-out infinite; }
+  .kwikstand .t2 { animation-delay: 1.3s; }
+  .kwikstand .t3 { animation-delay: 2.6s; }
+
+  @keyframes trillen {
+    0%   { opacity: 0;   transform: translateY(6px); }
+    30%  { opacity: 0.8; }
+    100% { opacity: 0;   transform: translateY(-16px); }
+  }
+
+  .kwikstand figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--croc);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--croc-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--croc-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--croc-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--croc-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--croc-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--croc); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 0.5rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .kwikstand .kwik { animation: none; transform: scaleX(1); }
+    .kwikstand .trilling { animation: none; opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag14.jpg" alt="Drievingerige luiaard op een witte, met mos begroeide tak, rug naar de camera, kop omhoog, tussen groen bladerdak" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 14 — Costa Rica</span>
+  </div>
+  <div class="hero-date">6 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Manuel Antonio, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">B</span>ochorno
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "bo-TSJOR-no"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Bochorno</em>: drukkende, broeierige hitte.
+      Van het Latijnse <em>vulturnus</em>, een hete wind.
+      Hetzelfde woord voor het rood dat naar je wangen stijgt. Van warmte, of van gêne.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Een witte tak, vlekken mos.
+        Daarop een luiaard. Rug naar ons toe, kop omhoog, ogen half dicht.
+      </p>
+      <p>
+        Manuel Antonio, het nationale park.
+        Eerst de parkeerboeven. Zwaaien, wijzen, het beter weten.
+        Een parkeerplek is hier geen plek. Het is een verdienmodel.
+      </p>
+      <p>
+        Dan de hitte. Drukkend. De lucht staat stil en weegt mee.
+        Elke stap telt dubbel.
+      </p>
+      <p>
+        Boven ons de luiaard. Geen kat op een heet zinken dak.
+        Een luiaard op een warme tak. Hij doet niets, en hij doet het goed.
+      </p>
+      <p>
+        <em>Bochorno</em>, zeggen ze hier. Drukkende hitte.
+        Maar ook het rood dat naar je wangen stijgt.
+        Van de warmte, of van de parkeerboeven. Van buiten zie je het verschil niet.
+      </p>
+      <p>
+        Daarna het zwembad. Water tot de kin.
+        De hitte bleef aan de rand staan.
+      </p>
+      <p>
+        Kipvingers om af te sluiten.
+        De luiaard heeft er drie aan elke hand. Wij hielden niet bij hoeveel wij er hadden.
+      </p>
+    </div>
+
+    <figure class="kwikstand">
+      <svg viewBox="0 0 640 190" role="img" aria-label="Een liggende thermometer. Het kwik stijgt langs vier standen: hete wind, drukkende hitte, rood gezicht en gêne.">
+        <defs>
+          <linearGradient id="kwikkleur" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#d9a37a"/>
+            <stop offset="0.6" stop-color="#b4482a"/>
+            <stop offset="1" stop-color="#7e2c16"/>
+          </linearGradient>
+        </defs>
+        <path class="trilling t1" d="M520,52 q6,-6 12,0 t12,0 t12,0"/>
+        <path class="trilling t2" d="M548,46 q6,-6 12,0 t12,0 t12,0"/>
+        <path class="trilling t3" d="M500,44 q6,-6 12,0 t12,0 t12,0"/>
+        <rect class="buis" x="62" y="84" width="530" height="22" rx="11"/>
+        <rect class="kwik" x="66" y="89" width="520" height="12" rx="6"/>
+        <circle class="bol" cx="58" cy="95" r="22"/>
+        <line class="streep" x1="180" y1="74" x2="180" y2="116"/>
+        <line class="streep" x1="310" y1="74" x2="310" y2="116"/>
+        <line class="streep" x1="440" y1="74" x2="440" y2="116"/>
+        <line class="streep" x1="570" y1="74" x2="570" y2="116"/>
+        <text class="graad" x="180" y="64" text-anchor="middle">I</text>
+        <text class="graad" x="310" y="64" text-anchor="middle">II</text>
+        <text class="graad" x="440" y="64" text-anchor="middle">III</text>
+        <text class="graad" x="570" y="64" text-anchor="middle">IV</text>
+        <text class="zin" x="180" y="142" text-anchor="middle">hete wind</text>
+        <text class="zin" x="310" y="142" text-anchor="middle">drukkende hitte</text>
+        <text class="zin" x="440" y="142" text-anchor="middle">rood gezicht</text>
+        <text class="zin zin-top" x="570" y="142" text-anchor="middle">gêne</text>
+      </svg>
+      <figcaption>Eén woord, vier standen. Vandaag liep het kwik door tot bovenaan.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      De Romeinen noemden een hete wind <em>vulturnus</em>. Het Spaans maakte er <em>bochorno</em> van,
+      en liet het woord doorlopen tot op je wangen. Het weer zit in de taal. De taal zit in je gezicht.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">Manuel Antonio</span>
+      <span class="kw">nationaal park</span>
+      <span class="kw">parkeerboeven</span>
+      <span class="kw">drukkend heet</span>
+      <span class="kw">bochorno</span>
+      <span class="kw">luiaard</span>
+      <span class="kw">zwembad</span>
+      <span class="kw">kipvingers</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag13-lagarto.html">&larr; Dag 13</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 14 &nbsp;·&nbsp; 6 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
