@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagarto — Costa Rica, Dag 13</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Lagarto — Costa Rica, Dag 13">
+<meta property="og:description" content="De Lokale Ziel — Costa Rica, dag 13: Lagarto. Een route langs de zee, krokodillen bij het uitkijkpunt, Manuel Antonio. 's Avonds luxe dineren met vrienden.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-dag13-lagarto.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag13.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 13: Lagarto. Een route langs de zee, krokodillen bij het uitkijkpunt, Manuel Antonio. 's Avonds luxe dineren met vrienden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: branding, donker zand, lagarto */
+  :root {
+    --ink:          #151a1c;
+    --ink-mid:      #3a4448;
+    --ink-soft:     #6c777a;
+    --ink-faint:    #adb4b5;
+    --paper:        #f2f1ec;
+    --paper-warm:   #e7e5dc;
+    --croc:         #6b7a3a;
+    --croc-pale:    #e1e3cf;
+    --croc-deep:    #48541f;
+    --slate:        #4a5d66;
+    --foam:         #e4e8e6;
+    --stone-pale:   #e3e5df;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #5a6a72 0%, #36434a 55%, #1d2529 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(18,24,27,0.55) 0%, transparent 24%),
+      linear-gradient(to top, rgba(18,24,27,0.4) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(228,232,230,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(228,232,230,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--croc-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'L';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 1rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--slate);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--croc); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--croc);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--croc-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: de oversteek ── */
+  .oversteek {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .oversteek svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .oversteek .golf { fill: none; stroke-linecap: round; }
+  .oversteek .golf-1 { stroke: var(--slate); stroke-width: 1.4; opacity: 0.75; animation: deining 7s linear infinite; }
+  .oversteek .golf-2 { stroke: var(--slate); stroke-width: 1; opacity: 0.45; animation: deining 11s linear infinite reverse; }
+  .oversteek .golf-3 { stroke: var(--ink-faint); stroke-width: 0.8; opacity: 0.6; animation: deining 15s linear infinite; }
+
+  @keyframes deining { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+
+  .oversteek .boog { fill: none; stroke: var(--croc); stroke-width: 1.2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+  .oversteek .woord { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 30px; fill: var(--ink); }
+  .oversteek .woord-r { fill: var(--croc-deep); }
+  .oversteek .taal { font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; fill: var(--ink-soft); }
+
+  .oversteek .reiziger {
+    fill: var(--croc);
+    offset-path: path('M95,96 Q320,-20 545,96');
+    offset-rotate: 0deg;
+    animation: oversteken 6s ease-in-out infinite;
+  }
+
+  @keyframes oversteken {
+    0%   { offset-distance: 0%;   opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+
+  .oversteek figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--croc);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--croc-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--croc-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--croc-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--croc-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--croc-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--croc); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 0.5rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .oversteek .golf { animation: none; }
+    .oversteek .reiziger { animation: none; offset-distance: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag13.jpg" alt="Uitzicht van bovenaf op een lange kust met donker zand en palmen, rij na rij witte branding, onder een grijze lucht" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 13 — Costa Rica</span>
+  </div>
+  <div class="hero-date">5 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Manuel Antonio, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">L</span>agarto
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "la-GAR-to"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Lagarto</em>: hagedis. In Costa Rica ook gewoon de krokodil.
+      Geen verkleinwoord, wel een understatement.
+      Van <em>el lagarto</em> maakte het Engels later <em>alligator</em>.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Branding. Rij na rij, wit op grijs.
+        Een donker strand, palmen erachter.
+      </p>
+      <p>
+        De weg volgt de zee. Of de zee volgt de weg. Vandaag wint niemand.
+      </p>
+      <p>
+        Het krokodillenuitkijkpunt. Beneden liggen ze.
+        Grijs als de lucht. Stil als steen.
+      </p>
+      <p>
+        <em>Lagarto</em>, zeggen ze hier. Hagedis.
+        Dat is geen hagedis. Dít is een hagedis.
+      </p>
+      <p>
+        Verder, naar Manuel Antonio. De kust loopt door tot in de nevel.
+      </p>
+      <p>
+        's Avonds luxe dineren met vrienden.
+      </p>
+      <p>
+        Stil zitten. Mond open. Wachten tot het eten komt.
+        Net als beneden bij het water. Alleen hadden wij een servet.
+      </p>
+    </div>
+
+    <figure class="oversteek">
+      <svg viewBox="0 0 640 200" role="img" aria-label="Het woord el lagarto links, het woord alligator rechts. Een stippellijn boogt over golvend water van het ene woord naar het andere.">
+        <defs><clipPath id="zee"><rect x="0" y="120" width="640" height="80"/></clipPath></defs>
+        <g clip-path="url(#zee)">
+          <path class="golf golf-1" d="M-80,140 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0 q20.0,-9 40.0,0 t40.0,0"/>
+          <path class="golf golf-2" d="M-80,160 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0 q20.0,-7 40.0,0 t40.0,0"/>
+          <path class="golf golf-3" d="M-80,180 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0 q20.0,-5 40.0,0 t40.0,0"/>
+        </g>
+        <path class="boog" d="M95,96 Q320,-20 545,96"/>
+        <circle class="reiziger" r="3.5"/>
+        <text class="woord" x="95" y="124" text-anchor="middle">el lagarto</text>
+        <text class="taal" x="95" y="68" text-anchor="middle">Spaans</text>
+        <text class="woord woord-r" x="545" y="124" text-anchor="middle">alligator</text>
+        <text class="taal" x="545" y="68" text-anchor="middle">Engels</text>
+      </svg>
+      <figcaption>Het woord stak de zee over. Wij bleven langs de kust.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Spaanse zeelui zeiden <em>el lagarto</em>. De Engelsen hoorden <em>alligator</em>.
+      Een hagedis die de oceaan overstak en er groter uitkwam.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">route langs de zee</span>
+      <span class="kw">branding</span>
+      <span class="kw">krokodillen</span>
+      <span class="kw">lagarto</span>
+      <span class="kw">Manuel Antonio</span>
+      <span class="kw">luxe diner</span>
+      <span class="kw">vrienden</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag12-martilla.html">&larr; Dag 12</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 13 &nbsp;·&nbsp; 5 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
