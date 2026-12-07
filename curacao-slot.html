@@ -134,6 +134,26 @@
     max-width: 580px;
   }
 
+  /* ── reisboek ── */
+  .reisboek {
+    margin: 3.5rem 0 1rem; padding: 2rem 0 0; border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap;
+  }
+  .reisboek-tekst { flex: 1 1 240px; }
+  .reisboek-label { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.4rem; }
+  .reisboek-zin { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--ink-mid); }
+  .reisboek-knoppen { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .reisboek-knop {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--paper); background: var(--ink); text-decoration: none;
+    padding: 0.8rem 1.4rem; border-radius: 30px; transition: background 0.25s ease;
+  }
+  .reisboek-knop:hover { background: var(--accent-deep); }
+  .reisboek-knop svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .reisboek-link { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-mid); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .reisboek-link:hover { color: var(--ink); border-color: var(--ink-faint); }
+
   footer {
     border-top: 1px solid var(--line); padding: 2.5rem 0; margin-top: 2rem;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -251,6 +271,20 @@
       Twee keer welkom, in twee talen.
     </blockquote>
   </section>
+
+  <aside class="reisboek">
+    <div class="reisboek-tekst">
+      <p class="reisboek-label">Het reisboek</p>
+      <p class="reisboek-zin">Alle acht dagen in één boekje. Om te bewaren of te laten drukken.</p>
+    </div>
+    <div class="reisboek-knoppen">
+      <a class="reisboek-knop" href="curacao-reisboek.pdf" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Download pdf
+      </a>
+      <a class="reisboek-link" href="curacao-boek.html">Bekijk online</a>
+    </div>
+  </aside>
 
   <footer>
     <span class="footer-serie"><a href="curacao.html">De Lokale Ziel &mdash; Curaçao</a></span>

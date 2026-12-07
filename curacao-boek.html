@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curaçao — het reisboek · De Lokale Ziel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #14100d;
+  --ink-mid: #4a3f36;
+  --ink-soft: #8a7b70;
+  --ink-faint: #c4b8b0;
+  --paper: #faf7f2;
+  --line: #e4dccf;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', system-ui, sans-serif;
+}
+
+@page { size: 148mm 210mm; margin: 0; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  background: #e9e3d8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── werkbalk (alleen op scherm) ── */
+.werkbalk {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 1.5rem;
+  background: rgba(250, 247, 242, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+.werkbalk .terug {
+  font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+  color: var(--ink-mid); text-decoration: none;
+}
+.werkbalk .knop {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--paper); background: var(--ink); text-decoration: none;
+  padding: 0.6rem 1.2rem; border-radius: 30px;
+}
+.werkbalk .knop:hover { background: #3a3029; }
+
+.boek {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2rem; padding: 2.5rem 1rem 4rem;
+}
+
+/* ── vel ── */
+.sheet {
+  position: relative;
+  width: 148mm; height: 210mm;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20,16,13,.08), 0 8px 28px rgba(20,16,13,.10);
+  break-after: page;
+}
+
+.folio {
+  position: absolute; bottom: 9mm; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: 9pt;
+  color: var(--ink-faint);
+}
+
+/* ── omslag ── */
+.omslag {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 42mm; text-align: center;
+}
+.omslag-merk { width: 24mm; color: var(--ink); --sun: #c9823a; }
+.omslag-merk svg, .colofon-merk svg { display: block; width: 100%; height: auto; }
+.omslag-serie {
+  margin-top: 9mm;
+  font-size: 7pt; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-soft);
+}
+.omslag-titel {
+  margin-top: 5mm;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 56pt; line-height: 1; letter-spacing: -0.01em;
+}
+.omslag-sub {
+  margin-top: 5mm;
+  font-family: var(--serif); font-style: italic; font-size: 15pt; color: var(--ink-mid);
+}
+.omslag-datum {
+  margin-top: 3mm;
+  font-size: 7pt; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft);
+}
+.omslag-banden, .slot-banden {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 9mm;
+  display: flex;
+}
+.omslag-banden span, .slot-banden span { flex: 1; }
+
+/* ── voorwerk ── */
+.voorwerk { padding: 22mm 18mm 0; }
+.vw-label {
+  font-size: 6.5pt; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft);
+  padding-bottom: 3mm; border-bottom: 0.3mm solid var(--line);
+}
+.vw-lead {
+  margin-top: 7mm;
+  font-family: var(--serif); font-style: italic; font-size: 15pt; line-height: 1.35; color: var(--ink);
+}
+.vw-concept {
+  margin-top: 5mm;
+  font-family: var(--serif); font-size: 11pt; line-height: 1.55; color: var(--ink-mid);
+}
+.inhoud-label { margin-top: 13mm; }
+.inhoud { list-style: none; margin-top: 2mm; }
+.inhoud li {
+  display: grid; grid-template-columns: 13mm 1fr auto 8mm; align-items: baseline;
+  gap: 2mm; padding: 2.1mm 0; border-bottom: 0.2mm solid var(--line);
+}
+.i-dag { font-size: 6.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c, var(--ink-soft)); }
+.i-woord { font-family: var(--serif); font-style: italic; font-size: 12.5pt; }
+.i-kort { font-family: var(--serif); font-style: italic; font-size: 9.5pt; color: var(--ink-soft); }
+.i-p { font-family: var(--serif); font-size: 10pt; color: var(--ink-soft); text-align: right; }
+
+/* ── dagpagina 1: foto + woord ── */
+.foto { height: 98.7mm; background: #e4dccf; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.band { height: 1.4mm; background: var(--c); }
+.dag-body { padding: 10mm 16mm 0; }
+.dag-kop {
+  font-size: 6.5pt; letter-spacing: 0.24em; text-transform: uppercase; color: var(--c);
+}
+.dag-kop span { color: var(--ink-faint); padding: 0 0.6mm; }
+.woord {
+  margin-top: 4mm;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 38pt; line-height: 1;
+}
+.woord .acc { color: var(--c); }
+.fon {
+  margin-top: 3.5mm;
+  font-size: 6.8pt; letter-spacing: 0.08em; color: var(--ink-soft); line-height: 1.5;
+}
+.lijn { width: 12mm; height: 0.3mm; background: var(--c); margin: 5mm 0 4.5mm; }
+.betekenis {
+  font-family: var(--serif); font-size: 11pt; line-height: 1.5; color: var(--ink-mid);
+}
+.betekenis em { color: var(--ink); }
+
+/* ── dagpagina 2: verhaal ── */
+.tekstpagina { padding: 20mm 17mm 0; }
+.letter {
+  position: absolute; right: -4mm; bottom: -22mm;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 230pt; line-height: 1; color: var(--c); opacity: 0.07;
+  pointer-events: none;
+}
+.tekst p {
+  font-family: var(--serif); font-size: 11pt; line-height: 1.55; color: var(--ink);
+  hyphens: auto;
+}
+.tekst p + p { margin-top: 3.2mm; }
+.noot {
+  position: relative;
+  margin-top: 6mm; padding: 3mm 4mm;
+  border-left: 0.6mm solid var(--c);
+  background: rgba(20,16,13,0.025);
+  font-size: 7.6pt; line-height: 1.55; color: var(--ink-mid);
+}
+.tekstpagina blockquote, .slot blockquote {
+  position: relative;
+  margin-top: 6mm;
+  font-family: var(--serif); font-style: italic; font-size: 12pt; line-height: 1.45; color: var(--ink-mid);
+}
+.tekstpagina blockquote::before {
+  content: ''; display: block; width: 8mm; height: 0.3mm; background: var(--c); margin-bottom: 3.5mm;
+}
+.kw {
+  position: absolute; left: 17mm; right: 17mm; bottom: 17mm;
+  font-size: 6.3pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.noot-label {
+  display: block; margin-bottom: 1mm;
+  font-size: 6pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c);
+}
+.noot { font-size: 8pt; }
+
+/* ── slot ── */
+.slot { padding: 24mm 18mm 0; }
+.slot-banden { top: 0; bottom: auto; height: 4mm; }
+.slot-tekst { margin-top: 7mm; }
+.slot-tekst p { font-family: var(--serif); font-size: 12pt; line-height: 1.55; color: var(--ink-mid); }
+.slot-tekst p + p { margin-top: 3mm; }
+.zin {
+  margin: 9mm 0;
+  font-family: var(--serif); font-style: italic; font-size: 16pt; line-height: 1.45;
+}
+.zin .sep { color: var(--ink-faint); }
+
+/* ── colofon ── */
+.colofon {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 30mm; text-align: center;
+}
+.colofon-merk { width: 14mm; color: var(--ink-soft); --sun: #c9823a; }
+.colofon-naam { margin-top: 5mm; font-family: var(--serif); font-style: italic; font-size: 14pt; }
+.colofon-sub { margin-top: 1.5mm; font-size: 6.5pt; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft); }
+.colofon-url { margin-top: 5mm; font-family: var(--serif); font-size: 10pt; color: var(--ink-soft); }
+
+/* ── smal scherm: vellen meeschalen ── */
+@media screen and (max-width: 620px) {
+  .boek { gap: 1.25rem; padding: 1.25rem 0 3rem; zoom: 0.62; }
+  .werkbalk { padding: 0.75rem 1rem; }
+}
+
+/* ── print ── */
+@media print {
+  body { background: none; }
+  .werkbalk { display: none; }
+  .boek { display: block; padding: 0; gap: 0; zoom: 1; }
+  .sheet { box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="werkbalk">
+  <a class="terug" href="curacao-slot.html">&larr; Terug naar de reis</a>
+  <a class="knop" href="curacao-reisboek.pdf" download>Download als pdf</a>
+</div>
+
+<div class="boek">
+
+<section class="sheet omslag">
+  <div class="omslag-merk"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46.5" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="27" y1="50.5" x2="77" y2="50.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M64.94 74.15Q59.93 74.07 54.26 74.03Q48.60 74.0 42.98 74.0H32.26Q31.96 74.0 31.88 73.65Q31.81 73.31 31.96 73.01L67.45 28.4Q67.83 28.02 67.79 27.90Q67.75 27.79 67.30 27.79Q60.00 27.79 55.37 27.86Q50.73 27.94 47.99 28.36Q45.26 28.78 43.74 29.61Q42.22 30.45 41.31 31.97Q40.39 33.49 39.25 35.92Q39.25 36.0 39.18 36.07Q39.03 36.15 38.80 36.07Q38.49 36.07 38.49 35.92Q38.42 35.84 38.49 35.69L43.21 24.22Q43.28 24.06 43.74 24.14Q44.04 24.29 44.04 24.37Q44.12 24.44 44.04 24.52Q43.66 25.81 44.27 26.15Q44.88 26.5 47.46 26.5H72.39Q72.77 26.5 72.88 26.88Q73.00 27.25 72.77 27.48L37.66 71.94Q37.35 72.32 37.39 72.44Q37.43 72.55 37.81 72.55H55.97Q59.17 72.55 61.33 71.72Q63.50 70.88 64.94 69.02Q66.39 67.16 67.37 64.04Q67.45 63.74 67.91 63.81Q68.21 63.96 68.21 64.04Q68.28 64.12 68.21 64.19L65.63 73.39Q65.63 73.62 65.44 73.88Q65.25 74.15 64.94 74.15Z" fill="currentColor"/><circle cx="73" cy="44.6" r="4.4" fill="var(--sun, #c9823a)"/></svg></div>
+  <p class="omslag-serie">De Lokale Ziel</p>
+  <h1 class="omslag-titel">Curaçao</h1>
+  <p class="omslag-sub">De reis in acht woorden</p>
+  <p class="omslag-datum">4 – 11 juni</p>
+  <div class="omslag-banden"><span style="background:#e8602a"></span><span style="background:#0078a0"></span><span style="background:#d43a28"></span><span style="background:#00b8a0"></span><span style="background:#9e4a18"></span><span style="background:#c8920a"></span><span style="background:#d88020"></span><span style="background:#3868a8"></span></div>
+</section>
+
+<section class="sheet voorwerk">
+  <p class="vw-label">Reis I &nbsp;·&nbsp; Caribisch gebied</p>
+  <p class="vw-lead">Een week op het eiland — van de eerste felle zon tot het zachte afscheid — en de stille thuiskomst die erop volgde.</p>
+  <p class="vw-concept">Elke dag één woord. Een woord dat een local zegt, een uitdrukking die je nergens anders zo hoort, een klank die de hele dag kleurt.</p>
+  <p class="vw-label inhoud-label">Inhoud</p>
+  <ol class="inhoud"><li style="--c:#e8602a"><span class="i-dag">Dag 1</span><span class="i-woord">Bon Kòrsou</span><span class="i-kort">welkom</span><span class="i-p">3</span></li><li style="--c:#0078a0"><span class="i-dag">Dag 2</span><span class="i-woord">Drai Laman</span><span class="i-kort">draai de zee</span><span class="i-p">5</span></li><li style="--c:#d43a28"><span class="i-dag">Dag 3</span><span class="i-woord">Otro Banda</span><span class="i-kort">de andere kant</span><span class="i-p">7</span></li><li style="--c:#00b8a0"><span class="i-dag">Dag 4</span><span class="i-woord">Bai Buzu</span><span class="i-kort">ga duiken</span><span class="i-p">9</span></li><li style="--c:#9e4a18"><span class="i-dag">Dag 5</span><span class="i-woord">Para Pober</span><span class="i-kort">rustig aan</span><span class="i-p">11</span></li><li style="--c:#c8920a"><span class="i-dag">Dag 6</span><span class="i-woord">Pabien</span><span class="i-kort">van harte</span><span class="i-p">13</span></li><li style="--c:#d88020"><span class="i-dag">Dag 7</span><span class="i-woord">Te Awor</span><span class="i-kort">tot nu</span><span class="i-p">15</span></li><li style="--c:#3868a8"><span class="i-dag">Dag 8</span><span class="i-woord">Thuiskomen</span><span class="i-kort">thuis</span><span class="i-p">17</span></li>
+    <li class="slot-regel"><span class="i-dag">Slot</span><span class="i-woord">De reis in acht woorden</span><span class="i-kort"></span><span class="i-p">19</span></li>
+  </ol>
+  <span class="folio">2</span>
+</section>
+
+<section class="sheet dag" style="--c:#e8602a">
+  <div class="foto"><img src="images/dag1.jpg" alt="Curaçao, dag 1"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 1 <span>·</span> Curaçao <span>·</span> 4 juni</p>
+    <h2 class="woord"><span class="acc">B</span>on Kòrsou</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;bon KOR-so&quot;</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Letterlijk: <em>welkom op Curaçao</em>. Maar de zin draagt meer gewicht dan een begroeting — het is de aankondiging van een andere tijd, een andere lucht, een andere logica. Wie dit hoort, weet: je bent er. Je hoeft nergens meer naartoe.</p>
+  </div>
+  <span class="folio">3</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#e8602a">
+  <span class="letter" aria-hidden="true">B</span>
+  <div class="tekst"><p>De zon sloeg je tegemoet nog vóór de deur van het vliegtuig open was. Niet het beleefd-Europese zonnetje — dit was echt, aanwezig, een kleur die je ziet maar ook voelt in je schouders. Mijn nichtje stond buiten, arm omhoog, alsof ik nooit was weggeweest.</p><p>Later, na het hotel en de koffer die op de verkeerde kamer stond, liepen we de Nieuwe Straat in. De nacht was zwoel en geurde naar iets gebakken, iets gegist, iets ouds. Aan een tafel buiten bestelde ik iets koels. Niemand had haast. Het eerste drankje smaakte precies naar wat aankomst betekent. Het begin van een mooie vriendschap.</p></div>
+  
+  <blockquote>Bon Kòrsou past bij deze dag omdat het eiland zichzelf niet voorstelde — het verwelkomde gewoon, alsof het altijd al wist dat je zou komen.</blockquote>
+  <p class="kw">aankomst · felle zon · nichtje · Nieuwe Straat · zwoele nacht · eerste drankje</p>
+  <span class="folio">4</span>
+</section>
+<section class="sheet dag" style="--c:#0078a0">
+  <div class="foto"><img src="images/dag2.jpg" alt="Curaçao, dag 2"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 2 <span>·</span> Curaçao <span>·</span> 5 juni</p>
+    <h2 class="woord"><span class="acc">D</span>rai Laman</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;drai LA-man&quot; · letterlijk: draai de zee</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Op Curaçao zeg je <em>drai laman</em> als iemand zich naar het water wendt — bewust, alsof de zee een gesprekspartner is. Het beschrijft niet alleen een beweging, maar een houding: de gewoonte om de zee steeds opnieuw te erkennen, haar nooit gewoon te vinden.</p>
+  </div>
+  <span class="folio">5</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#0078a0">
+  <span class="letter" aria-hidden="true">D</span>
+  <div class="tekst"><p>De Pontjesbrug draait open voor de boten en sluit weer, rustig, als iets wat zijn hele leven dit ene ding heeft gedaan. De ochtend was al heet. Aan de overkant: het water, breed en blauw, zonder de haast om ergens te eindigen.</p><p>De lunch smaakte naar tonijn en zout en de zeelucht die er doorheen waaide — en naar het goede gevoel van met familie aan tafel zitten zonder dat iemand ergens heen moet. 's Avonds in de haven was het of de dag zichzelf nog een keer mocht herhalen: andere vis, zelfde zee, zelfde tevreden stilte aan het eind. Groundhog Day, maar dan met zout.</p></div>
+  
+  <blockquote>Drai laman past bij deze dag omdat de zee drie keer terugkwam — ochtend, middag, avond — en elke keer leek het de eerste keer.</blockquote>
+  <p class="kw">Pontjesbrug · tonijn · zeelucht · familie · haven · lokale vis</p>
+  <span class="folio">6</span>
+</section>
+<section class="sheet dag" style="--c:#d43a28">
+  <div class="foto"><img src="images/dag3.jpg" alt="Curaçao, dag 3"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 3 <span>·</span> Curaçao <span>·</span> 6 juni</p>
+    <h2 class="woord"><span class="acc">O</span>tro Banda</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;O-tra BAN-da&quot; · letterlijk: de andere kant</p>
+    <div class="lijn"></div>
+    <p class="betekenis">De wijk aan de andere oever van de Sint Annabaai — letterlijk <em>otro banda</em>, de andere kant. Maar op Curaçao heeft elke andere kant zijn eigen leven, zijn eigen muren vol kleur, zijn eigen geuren uit de keukens op straat. Otrabanda is niet de achterkant. Het is de echte kant.</p>
+  </div>
+  <span class="folio">7</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#d43a28">
+  <span class="letter" aria-hidden="true">O</span>
+  <div class="tekst"><p>De muren in Otrabanda praten. Niet figuurlijk — er zijn gezichten, letters, patronen, verhalen in verf geschilderd op iedere blinde gevel. Je loopt en je leest, ook al ken je de taal niet altijd. Alice zou zich hier thuis voelen: door de spiegel, naar de andere kant. Het local food smaakte naar iets dat al lang weet wat het is: geen restaurant, geen menukaart, gewoon eten.</p><p>Later, bij Zanzibar, was er voetbal. Het soort waarbij je niet van tevoren weet welke kant je aanmoedigt, maar halverwege al helemaal opgaat in het spel. De avond was warm, de stemmen hard, en ergens achter de televisie lag de zee te wachten.</p></div>
+  
+  <blockquote>Otrabanda past bij deze dag omdat de mooiste dingen altijd aan de andere kant blijken te zitten — tot je erheen loopt.</blockquote>
+  <p class="kw">street art · Otrabanda · local food · Zanzibar · voetbal · muren</p>
+  <span class="folio">8</span>
+</section>
+<section class="sheet dag" style="--c:#00b8a0">
+  <div class="foto"><img src="images/dag4.jpg" alt="Curaçao, dag 4"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 4 <span>·</span> Curaçao <span>·</span> 7 juni</p>
+    <h2 class="woord"><span class="acc">B</span>ai Buzu</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;bai BOE-zoo&quot; · letterlijk: ga duiken</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Een uitnodiging én een levenshouding. <em>Bai buzu</em> zeg je luchtig, alsof je voorstelt even een hoek om te slaan — maar wat eronder zit verandert je perspectief voor de rest van de dag. Wie gedoken heeft, kijkt anders naar het oppervlak.</p>
+  </div>
+  <span class="folio">9</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#00b8a0">
+  <span class="letter" aria-hidden="true">B</span>
+  <div class="tekst"><p>Onder water is alles stil op een manier die boven water niet bestaat. Het rif had zijn eigen drukte — koraal, kleur, beweging — maar het geluid was weg, en daarmee ook de haast. Le monde du silence, noemde Cousteau het. Je zweeft, je kijkt, je bent gewoon aanwezig.</p><p>Daarna: de rand van het zwembad, een brownie die in de zon al halfzacht was, het geluid van een bbq die langzaam op gang komt. De dag had een perfecte structuur — diepte eerst, dan oppervlakte, dan vuur.</p></div>
+  <aside class="noot">Hippocampus reidi — twee zeepaardjes, vastgeklampt aan een zeegrashalm. Ze bewegen niet, maar hun ogen volgen alles. Een van de kleinste dieren op het rif, en toch moeilijk te vergeten.</aside>
+  <blockquote>Bai buzu past bij deze dag omdat duiken je leert wat chillen eigenlijk is: volledig ergens zijn, zonder agenda.</blockquote>
+  <p class="kw">duiken · zeepaardjes · rif · poolside · brownies · bbq</p>
+  <span class="folio">10</span>
+</section>
+<section class="sheet dag" style="--c:#9e4a18">
+  <div class="foto"><img src="images/dag5.jpg" alt="Curaçao, dag 5"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 5 <span>·</span> Curaçao <span>·</span> 8 juni</p>
+    <h2 class="woord"><span class="acc">P</span>ara Pober</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;PA-ra PO-ber&quot; · letterlijk: stop maar, rustig aan</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Je zegt het als iemand te hard zijn best doet, of te snel wil. <em>Para pober</em> — stop maar, het hoeft niet zo. Op Curaçao is het geen kritiek maar een uitnodiging: kom wat langzamer meedoen aan de dag. Het zwembad wacht. Het boek ook.</p>
+  </div>
+  <span class="folio">11</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#9e4a18">
+  <span class="letter" aria-hidden="true">P</span>
+  <div class="tekst"><p>Het zwembad was van beton en had geen filter nodig om mooi te zijn. Ernaast: een stoel, een boek, de zon die langzaam van kant wisselde. Er waren momenten dat je niet meer wist hoe laat het was, en dat voelde als een prestatie. Af en toe een plons, kleiner dan die van Hockney.</p><p>Later was er voetbal — en daarna de containers. Grote, kleurige blokken gestapeld aan de haven, rood en blauw en roestig groen, elk met zijn eigen bestemming ergens ver weg. Ze stonden stil maar leken onderweg. Dat voelt bekend op een dag die zelf ook nergens naartoe hoefde.</p></div>
+  <aside class="noot">Leesnotitie, rand van het zwembad Pagina&#x27;s gaan langzamer als je te warm bent en af en toe het water in gaat. Dat is geen nadeel.</aside>
+  <blockquote>Para pober past bij deze dag omdat de mooiste uren precies die zijn waarin je nergens voor hoeft te stoppen.</blockquote>
+  <p class="kw">rustiek zwembad · lezen · zwemmen · voetbal · containers · haven</p>
+  <span class="folio">12</span>
+</section>
+<section class="sheet dag" style="--c:#c8920a">
+  <div class="foto"><img src="images/dag6.jpg" alt="Curaçao, dag 6"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 6 <span>·</span> Curaçao <span>·</span> 9 juni</p>
+    <h2 class="woord"><span class="acc">P</span>abien</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;pa-BIEN&quot; · gefeliciteerd, van harte</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Meer dan een felicitatie — <em>pabien</em> is de warmte waarmee Curaçao iemand viert. Je zegt het bij een verjaardag, een prestatie, een thuiskomst. Het woord heeft geen haast, geen formaliteit. Het meent het gewoon.</p>
+  </div>
+  <span class="folio">13</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#c8920a">
+  <span class="letter" aria-hidden="true">P</span>
+  <div class="tekst"><p>De ochtend begon in het water. Snorkelen boven het rif: koraal in alle kleuren die de zee al weet, vissen die de weg niet opzij gaan voor je. Daarna: zand, zon, het gevoel dat de dag al geslaagd was en het nog geen middag was.</p><p>Het diner was voor de verjaardag — een tafel, kaarsen, mensen om wie je geeft. Buiten bewoog de palmboom in de wind. Het glas werd gevuld en gevuld en langzaam leeggedronken, en niemand keek op de tijd. Een eigen Babettes feest: eten als cadeau.</p></div>
+  <aside class="noot"><span class="noot-label">Fine dining · verjaardagsdiner</span>zeevruchten, limoen, zeezout · vis op hout, kruiden, stilte aan tafel · wijn die rood was en naar de avond smaakte</aside>
+  <blockquote>Pabien past bij deze dag omdat vieren geen reden nodig heeft — het strand, het rif, de tafel, de wijn: alles was al reden genoeg.</blockquote>
+  <p class="kw">strand · snorkelen · fine dining · verjaardag · wijn · kaarsen</p>
+  <span class="folio">14</span>
+</section>
+<section class="sheet dag" style="--c:#d88020">
+  <div class="foto"><img src="images/dag7.jpg" alt="Curaçao, dag 7"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 7 <span>·</span> Curaçao <span>·</span> 10 juni</p>
+    <h2 class="woord"><span class="acc">T</span>e Awor</h2>
+    <p class="fon">Papiamentu · uitgesproken: &quot;teh a-WOR&quot; · letterlijk: tot nu, tot ziens voor nu</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Niet het definitieve <em>adiós</em>, maar het zachte afscheid dat een deur openhoudt. Te awor zegt: we stoppen hier, maar niet voorgoed. Het eiland zal er nog zijn. Jij ook. Dit is geen einde, alleen een pauze.</p>
+  </div>
+  <span class="folio">15</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#d88020">
+  <span class="letter" aria-hidden="true">T</span>
+  <div class="tekst"><p>De laatste dag was warm — dat hoeft ook niet anders. Nieuwe plekken die je op de laatste dag vindt zijn altijd een beetje wreed: mooi genoeg om spijt van te krijgen dat je ze niet eerder ontdekte, maar goed genoeg om te weten dat er een reden is om terug te komen. I'll be back — geen dreiging, een belofte.</p><p>Het afscheid zelf was kort — zo hoort dat. Je staat op straat, er wordt gezwaaid, de auto rijdt weg. Wat overblijft is niet een gevoel van verlies maar van volheid: alles wat er was, was er echt.</p></div>
+  <aside class="noot">IJsje op de laatste middag. Smolt sneller dan je wilde. Dat is ook een soort eerlijkheid.</aside><aside class="noot"><span class="noot-label">Dankwoord</span>Aan het nichtje dat ophaalde, aan de familie aan tafel, aan de mensen in het vliegtuig die geen onbekenden bleven — Curaçao is niet alleen een eiland. Het is ook de mensen die er zijn als je aankomt.</aside>
+  <blockquote>Te awor past bij deze dag omdat het eiland afscheid neemt zonder te eindigen — en jij doet hetzelfde.</blockquote>
+  <p class="kw">laatste dag · warmte · nieuwe plekken · ijs · afscheid · tot ziens</p>
+  <span class="folio">16</span>
+</section>
+<section class="sheet dag" style="--c:#3868a8">
+  <div class="foto"><img src="images/dag8.jpg" alt="Amsterdam, dag 8"></div>
+  <div class="band"></div>
+  <div class="dag-body">
+    <p class="dag-kop">Dag 8 <span>·</span> Amsterdam <span>·</span> 11 juni</p>
+    <h2 class="woord"><span class="acc">T</span>huiskomen</h2>
+    <p class="fon">Nederlands · &quot;thuis-KO-men&quot; · het werkwoord dat een gevoel is</p>
+    <div class="lijn"></div>
+    <p class="betekenis">Niet simpelweg aankomen — <em>thuiskomen</em> is een toestand. Je hoeft er niets voor te doen; het overkomt je. Het zit in de geur van de hal, in de vertrouwde manier waarop iemand zijn arm opheft. In het feit dat er iemand staat.</p>
+  </div>
+  <span class="folio">17</span>
+</section>
+<section class="sheet dag tekstpagina" style="--c:#3868a8">
+  <span class="letter" aria-hidden="true">T</span>
+  <div class="tekst"><p>De vlucht verliep zoals goede vluchten gaan — onopgemerkt. Je stapte in, praatte met mensen naast je die je niet kende en bij aankomst misschien nooit meer zult zien, en toch was het gesprek echt. Dat is ook iets: vliegtuigen maken mensen tijdelijk eerlijker.</p><p>De warmte van Curaçao zat nog in de kleren. Buiten was het Nederland — grijs, vertrouwd, van jou. Zoals Dorothy: van kleur terug naar grijs, en toch blij. Thuis is geen plek die je kiest. Het is de plek die al op je wacht als je de hoek omslaat.</p></div>
+  <aside class="noot"><span class="noot-label">Aankomsthal · 11 juni</span>Hij stond er gewoon. Geen bord, geen gewacht — gewoon aanwezig, zoals broers dat zijn. De rest hoefde niet meer uitgelegd te worden.</aside>
+  <blockquote>Thuiskomen past bij deze dag omdat het woord zelf al zegt wat er gebeurde — niet aankomen, maar thuis komen. Dat zijn twee heel verschillende dingen.</blockquote>
+  <p class="kw">goede vlucht · nieuwe mensen · Schiphol · broer · warm welkom · thuis</p>
+  <span class="folio">18</span>
+</section>
+
+<section class="sheet slot">
+  <div class="slot-banden"><span style="background:#e8602a"></span><span style="background:#0078a0"></span><span style="background:#d43a28"></span><span style="background:#00b8a0"></span><span style="background:#9e4a18"></span><span style="background:#c8920a"></span><span style="background:#d88020"></span><span style="background:#3868a8"></span></div>
+  <p class="vw-label">Slot</p>
+  <div class="slot-tekst"><p>Acht dagen. Acht woorden.</p><p>Lees ze los en het zijn acht dagen. Lees ze achter elkaar en het wordt één zin.</p><p>Zeven woorden Papiamentu. Eén woord Nederlands. Dat laatste woord heeft geen uitleg nodig.</p></div>
+  <p class="zin"><span>Welkom.</span> <span>Draai je naar de zee.</span> <span>Kijk aan de andere kant.</span> <span>Ga duiken.</span> <span>Rustig aan.</span> <span>Van harte.</span> <span>Tot nu.</span> <span class="sep">—</span> <span>Thuis.</span></p>
+  <blockquote>Het begon met <em>bon kòrsou</em> en eindigde met thuiskomen. Twee keer welkom, in twee talen.</blockquote>
+  <span class="folio">19</span>
+</section>
+
+<section class="sheet colofon">
+  <div class="colofon-merk"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46.5" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="27" y1="50.5" x2="77" y2="50.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M64.94 74.15Q59.93 74.07 54.26 74.03Q48.60 74.0 42.98 74.0H32.26Q31.96 74.0 31.88 73.65Q31.81 73.31 31.96 73.01L67.45 28.4Q67.83 28.02 67.79 27.90Q67.75 27.79 67.30 27.79Q60.00 27.79 55.37 27.86Q50.73 27.94 47.99 28.36Q45.26 28.78 43.74 29.61Q42.22 30.45 41.31 31.97Q40.39 33.49 39.25 35.92Q39.25 36.0 39.18 36.07Q39.03 36.15 38.80 36.07Q38.49 36.07 38.49 35.92Q38.42 35.84 38.49 35.69L43.21 24.22Q43.28 24.06 43.74 24.14Q44.04 24.29 44.04 24.37Q44.12 24.44 44.04 24.52Q43.66 25.81 44.27 26.15Q44.88 26.5 47.46 26.5H72.39Q72.77 26.5 72.88 26.88Q73.00 27.25 72.77 27.48L37.66 71.94Q37.35 72.32 37.39 72.44Q37.43 72.55 37.81 72.55H55.97Q59.17 72.55 61.33 71.72Q63.50 70.88 64.94 69.02Q66.39 67.16 67.37 64.04Q67.45 63.74 67.91 63.81Q68.21 63.96 68.21 64.04Q68.28 64.12 68.21 64.19L65.63 73.39Q65.63 73.62 65.44 73.88Q65.25 74.15 64.94 74.15Z" fill="currentColor"/><circle cx="73" cy="44.6" r="4.4" fill="var(--sun, #c9823a)"/></svg></div>
+  <p class="colofon-naam">De Lokale Ziel</p>
+  <p class="colofon-sub">Reizen in woorden</p>
+  <p class="colofon-url">www.blankestein.nl</p>
+</section>
+
+</div>
+</body>
+</html>
