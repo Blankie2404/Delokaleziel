@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guindar — Costa Rica, Dag 19</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Guindar — Costa Rica, Dag 19">
+<meta property="og:description" content="De Lokale Ziel — Costa Rica, dag 19: Guindar. Tien ziplijnen bij Santuario, de langste een mijl. Daarna afkoelen met een espresso, een Snickers, het zwembad en een piña colada.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-dag19-guindar.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag19.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 19: Guindar. Tien ziplijnen bij Santuario, de langste een mijl. Daarna afkoelen met een espresso, een Snickers, het zwembad en een piña colada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: kronendak, klimtuig en ananas */
+  :root {
+    --ink:          #1d2219;
+    --ink-mid:      #3e4636;
+    --ink-soft:     #737a67;
+    --ink-faint:    #bdc1b2;
+    --paper:        #f5f0e8;
+    --paper-warm:   #ece4d6;
+    --tuig:         #d0631f;
+    --tuig-pale:    #f3e0d0;
+    --tuig-deep:    #93430f;
+    --slate:        #3f5a36;
+    --haze:         #9fb48a;
+    --stone-pale:   #ebe6db;
+    --kabel:        #5d645a;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #7d9a5c 0%, #3f5d33 50%, #1c2a16 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(22,30,16,0.5) 0%, transparent 24%),
+      linear-gradient(to top, rgba(22,30,16,0.4) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 30%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(228,232,230,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(228,232,230,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--tuig-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'G';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: -0.5rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--slate);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--tuig); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--tuig);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--tuig-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: de lijn, tien keer ── */
+  .lijn {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .lijn svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .lijn .kabel { fill: none; stroke: var(--kabel); stroke-width: 1.3; }
+
+  .lijn .paal { stroke: var(--ink-faint); stroke-width: 1; }
+
+  .lijn .knijper { fill: var(--tuig); }
+
+  .lijn .doek { fill: var(--paper-warm); stroke: var(--ink-faint); stroke-width: 0.8; }
+
+  .lijn .doek-lang { fill: var(--tuig-pale); stroke: var(--tuig); stroke-width: 0.8; }
+
+  .lijn .nr {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    fill: var(--ink-mid);
+  }
+
+  .lijn .mijl {
+    font-family: var(--sans);
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    fill: var(--tuig-deep);
+  }
+
+  .lijn .doek-g {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: wapper 5s ease-in-out infinite;
+  }
+
+  .lijn .doek-g:nth-of-type(2n) { animation-delay: -1.7s; }
+  .lijn .doek-g:nth-of-type(3n) { animation-delay: -3.1s; }
+
+  .lijn .katrol {
+    offset-path: path('M 20 30 Q 320 78 620 30');
+    offset-rotate: 0deg;
+    animation: zoef 7s cubic-bezier(.55,.05,.35,1) infinite;
+  }
+
+  .lijn .katrol circle { fill: var(--paper); stroke: var(--tuig-deep); stroke-width: 1.4; }
+  .lijn .katrol line { stroke: var(--tuig-deep); stroke-width: 1.2; }
+
+  @keyframes zoef {
+    0%   { offset-distance: 0%; }
+    70%  { offset-distance: 100%; }
+    100% { offset-distance: 100%; }
+  }
+
+  @keyframes wapper {
+    0%, 100% { transform: rotate(-2deg); }
+    50%      { transform: rotate(2deg); }
+  }
+
+  .lijn figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--tuig);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--tuig-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--tuig-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--tuig-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--tuig-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--tuig-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--tuig); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 0.5rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .lijn .doek-g, .lijn .katrol { animation: none; }
+    .lijn .katrol { offset-distance: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag19.jpg" alt="Dag 19: hangend in een klimtuig boven het bos, armen wijd, een boomstam onder de voeten" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 19 — Costa Rica</span>
+  </div>
+  <div class="hero-date">11 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Dominical, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">G</span>uindar
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "gien-DAR"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Guindar</em>: hangen, ophangen.
+      Waar elders <em>colgar</em> gezegd wordt, zeggen ze hier <em>guindar</em>.
+      De was, een hangmat, een jas aan de haak.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Een kabel. Strak tussen twee bomen.
+        Daaronder niets. Alleen bladeren.
+      </p>
+      <p>
+        Santuario. Tien lijnen.
+        Haak erin. Gaan.
+      </p>
+      <p>
+        Hier heet het geen zipline. Hier heet het <em>canopy</em>.
+        Naar het kronendak. Daar ga je tenslotte doorheen.
+      </p>
+      <p>
+        <em>Guindar</em>, zeggen ze hier. Hangen.
+        Zo heet ook wat je met de was doet.
+        Vandaag hingen wij aan de lijn. Tien keer.
+        Als de was. Alleen sneller.
+      </p>
+      <p>
+        De langste: een mijl.
+        Gejaagd door de wind.
+      </p>
+      <p>
+        Dan langs een stam naar beneden.
+        Armen wijd. Het touw doet het werk.
+      </p>
+      <p>
+        Gaaf. Een kort woord.
+        Voor een lange lijn.
+      </p>
+      <p>
+        Dan weer grond. Afkoelen.
+        Een espresso. Een Snickers.
+      </p>
+      <p>
+        Het zwembad. Een piña colada.
+      </p>
+      <p>
+        Nog één keer <em>guindar</em>, dan.
+        Aan de rand van het zwembad.
+        Geen kabel nodig. Wel een rietje.
+      </p>
+    </div>
+
+    <figure class="lijn">
+      <svg viewBox="0 0 640 140" role="img" aria-label="Een kabel tussen twee palen, met tien doeken eraan als wasgoed, genummerd I tot X. Een katrol glijdt over de kabel.">
+        <line class="paal" x1="20" y1="30" x2="20" y2="136"/>
+        <line class="paal" x1="620" y1="30" x2="620" y2="136"/>
+        <path class="kabel" d="M 20 30 Q 320 78 620 30"/>
+        <g class="doek-g"><rect class="doek" x="33.0" y="34.6" width="34" height="30" rx="1.5"/><rect class="knijper" x="48.5" y="29.6" width="3" height="9" rx="1"/><text class="nr" x="50.0" y="54.6" text-anchor="middle">I</text></g>
+        <g class="doek-g"><rect class="doek" x="93.0" y="42.2" width="34" height="30" rx="1.5"/><rect class="knijper" x="108.5" y="37.2" width="3" height="9" rx="1"/><text class="nr" x="110.0" y="62.2" text-anchor="middle">II</text></g>
+        <g class="doek-g"><rect class="doek" x="153.0" y="48.0" width="34" height="30" rx="1.5"/><rect class="knijper" x="168.5" y="43.0" width="3" height="9" rx="1"/><text class="nr" x="170.0" y="68.0" text-anchor="middle">III</text></g>
+        <g class="doek-g"><rect class="doek" x="213.0" y="51.8" width="34" height="30" rx="1.5"/><rect class="knijper" x="228.5" y="46.8" width="3" height="9" rx="1"/><text class="nr" x="230.0" y="71.8" text-anchor="middle">IV</text></g>
+        <g class="doek-g"><rect class="doek" x="273.0" y="53.8" width="34" height="30" rx="1.5"/><rect class="knijper" x="288.5" y="48.8" width="3" height="9" rx="1"/><text class="nr" x="290.0" y="73.8" text-anchor="middle">V</text></g>
+        <g class="doek-g"><rect class="doek" x="333.0" y="53.8" width="34" height="30" rx="1.5"/><rect class="knijper" x="348.5" y="48.8" width="3" height="9" rx="1"/><text class="nr" x="350.0" y="73.8" text-anchor="middle">VI</text></g>
+        <g class="doek-g"><rect class="doek" x="393.0" y="51.8" width="34" height="30" rx="1.5"/><rect class="knijper" x="408.5" y="46.8" width="3" height="9" rx="1"/><text class="nr" x="410.0" y="71.8" text-anchor="middle">VII</text></g>
+        <g class="doek-g"><rect class="doek" x="453.0" y="48.0" width="34" height="30" rx="1.5"/><rect class="knijper" x="468.5" y="43.0" width="3" height="9" rx="1"/><text class="nr" x="470.0" y="68.0" text-anchor="middle">VIII</text></g>
+        <g class="doek-g"><rect class="doek" x="513.0" y="42.2" width="34" height="30" rx="1.5"/><rect class="knijper" x="528.5" y="37.2" width="3" height="9" rx="1"/><text class="nr" x="530.0" y="62.2" text-anchor="middle">IX</text></g>
+        <g class="doek-g"><rect class="doek" x="573.0" y="34.6" width="34" height="30" rx="1.5"/><rect class="knijper" x="588.5" y="29.6" width="3" height="9" rx="1"/><text class="nr" x="590.0" y="54.6" text-anchor="middle">X</text></g>
+        <g class="katrol" aria-hidden="true">
+          <circle cx="0" cy="0" r="5"/>
+          <line x1="0" y1="5" x2="0" y2="16"/>
+        </g>
+        <text class="mijl" x="320" y="134" text-anchor="middle">de langste: een mijl</text>
+      </svg>
+      <figcaption>Tien keer aan de lijn.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      <em>Guindar</em> is wat de was doet.
+      Hangen, en de wind laten werken.
+      Vandaag ging dat andersom: de wind bleef staan, wij gingen.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">Santuario</span>
+      <span class="kw">ziplijnen</span>
+      <span class="kw">canopy</span>
+      <span class="kw">tien lijnen</span>
+      <span class="kw">een mijl</span>
+      <span class="kw">guindar</span>
+      <span class="kw">espresso</span>
+      <span class="kw">Snickers</span>
+      <span class="kw">zwembad</span>
+      <span class="kw">piña colada</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag18-chunche.html">&larr; Dag 18</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 19 &nbsp;·&nbsp; 11 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
