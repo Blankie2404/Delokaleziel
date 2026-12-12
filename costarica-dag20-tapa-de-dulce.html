@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapa de dulce — Costa Rica, Dag 20</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Tapa de dulce — Costa Rica, Dag 20">
+<meta property="og:description" content="De Lokale Ziel — Costa Rica, dag 20: Tapa de dulce. De dag voor vertrek, rustig aan. Cacao, koffie en suikerriet. Chocolade met fruit en kruiden, traditionele koffie en een rietsuikerdrankje met limón dulce.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-dag20-tapa-de-dulce.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/cr-dag20.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="De Lokale Ziel — Costa Rica, dag 20: Tapa de dulce. De dag voor vertrek, rustig aan. Cacao, koffie en suikerriet. Chocolade met fruit en kruiden, traditionele koffie en een rietsuikerdrankje met limón dulce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: cacaobast, rietsuiker en zoete limoen */
+  :root {
+    --ink:          #241a14;
+    --ink-mid:      #4a3a2e;
+    --ink-soft:     #7d6b5c;
+    --ink-faint:    #c7b9a8;
+    --paper:        #f5f0e8;
+    --paper-warm:   #ede3d3;
+    --dulce:        #b8742a;
+    --dulce-pale:   #f1e2cc;
+    --dulce-deep:   #7d4a17;
+    --slate:        #5b3521;
+    --cacao:        #5b3521;
+    --limon:        #7c9a3c;
+    --stone-pale:   #ece5d8;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 480px;
+    max-height: 820px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #b08350 0%, #6b4426 50%, #2a1a10 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(36,22,12,0.5) 0%, transparent 24%),
+      linear-gradient(to top, rgba(36,22,12,0.4) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 30%;
+    display: block;
+    transition: transform 10s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero:hover img { transform: scale(1.04); }
+
+  .hero-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .hero-placeholder svg {
+    width: 52px; height: 52px;
+    stroke: rgba(228,232,230,0.6); fill: none; stroke-width: 1.2;
+  }
+
+  .hero-placeholder span {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(228,232,230,0.6);
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 2rem; left: 2.5rem;
+    z-index: 6;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .hero-meta .serie {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.88);
+  }
+
+  .hero-meta .serie a { color: inherit; text-decoration: none; }
+
+  .hero-meta .dag-nr {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.94);
+  }
+
+  .hero-date {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    z-index: 6;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246,242,234,0.82);
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--dulce-pale);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idiom-section::before {
+    content: 'T';
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--stone-pale);
+    position: absolute;
+    right: 2.5rem;
+    top: 0;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2.5rem;
+  }
+
+  .locatie-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--slate);
+  }
+
+  .idiom-word {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 10vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .idiom-word .accent { color: var(--dulce); }
+
+  .idiom-phonetic {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .idiom-line {
+    width: 36px; height: 1px;
+    background: var(--dulce);
+    margin-bottom: 1.25rem;
+  }
+
+  .idiom-meaning {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 520px;
+  }
+
+  .idiom-meaning em {
+    color: var(--dulce-deep);
+    font-style: italic;
+  }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 4rem 0 2rem; }
+
+  .narrative-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 580px;
+  }
+
+  .narrative-text p + p { margin-top: 1.5rem; }
+
+  /* ── SIGNATUUR: de weegschaal, bitter tegen zoet ── */
+  .weeg {
+    margin: 3.5rem 0 1rem;
+    max-width: 640px;
+  }
+
+  .weeg svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .weeg .paal { stroke: var(--ink-mid); stroke-width: 1.4; stroke-linecap: round; }
+  .weeg .voet { stroke: var(--ink-mid); stroke-width: 1.4; stroke-linecap: round; }
+  .weeg .spil { fill: var(--dulce); }
+  .weeg .arm  { stroke: var(--ink-mid); stroke-width: 1.6; stroke-linecap: round; }
+  .weeg .draad { stroke: var(--ink-faint); stroke-width: 0.9; }
+  .weeg .pan  { fill: var(--paper-warm); stroke: var(--ink-soft); stroke-width: 1; }
+
+  .weeg .bast  { fill: var(--cacao); }
+  .weeg .rib   { stroke: rgba(245,240,232,0.35); stroke-width: 0.8; fill: none; }
+  .weeg .blok  { fill: var(--dulce); stroke: var(--dulce-deep); stroke-width: 0.8; }
+  .weeg .limon { fill: var(--limon); }
+
+  .weeg .lbl {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    fill: var(--ink-soft);
+  }
+
+  .weeg .smaak {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    fill: var(--dulce-deep);
+  }
+
+  .weeg .balk {
+    transform-box: view-box;
+    transform-origin: 320px 60px;
+    animation: weeg 9s ease-in-out infinite alternate;
+  }
+
+  .weeg .schaal-l { transform-box: view-box; transform-origin: 150px 60px; }
+  .weeg .schaal-r { transform-box: view-box; transform-origin: 490px 60px; }
+  .weeg .schaal { animation: tegen 9s ease-in-out infinite alternate; }
+
+  @keyframes weeg  { 0% { transform: rotate(-3deg); } 100% { transform: rotate(3deg); } }
+  @keyframes tegen { 0% { transform: rotate(3deg); }  100% { transform: rotate(-3deg); } }
+
+  .weeg figcaption {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .reflection {
+    margin: 2.5rem 0 2rem;
+    padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--dulce);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    max-width: 580px;
+  }
+
+  /* ── KERNWOORDEN ── */
+  .keywords-section {
+    padding: 3rem 0 4rem;
+    border-top: 1px solid var(--dulce-pale);
+  }
+
+  .keywords-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .kw {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    border: 1px solid var(--dulce-pale);
+    padding: 5px 15px;
+    border-radius: 30px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .kw:hover { background: var(--dulce-pale); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--dulce-pale);
+    padding: 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-serie {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--dulce-pale); }
+
+  .footer-nav a { color: var(--ink-soft); text-decoration: none; margin-right: 1rem; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-nav a:hover { color: var(--dulce); }
+
+  .footer-date {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page { padding: 0 1.25rem; }
+    .hero-meta { left: 1.25rem; }
+    .hero-date { right: 1.25rem; }
+    .idiom-section { padding: 3rem 0 2.5rem; }
+    .idiom-section::before { font-size: 45vw; right: 1.5rem; }
+    .narrative-text, .idiom-meaning { font-size: 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero:hover img { transform: none; }
+    .weeg .balk, .weeg .schaal { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-placeholder" id="placeholder">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="2"/>
+      <circle cx="12" cy="12.5" r="3.5"/>
+      <path d="M9 5l1.5-2h3L15 5"/>
+    </svg>
+    <span>Foto volgt</span>
+  </div>
+  <img id="hero-img" src="images/cr-dag20.jpg" alt="Dag 20: cacao, koffie en suikerriet" onload="document.getElementById('placeholder').style.display='none';" onerror="this.style.display='none';">
+  <div class="hero-meta">
+    <span class="serie"><a href="costa-rica.html">De Lokale Ziel</a></span>
+    <span class="dag-nr">Dag 20 — Costa Rica</span>
+  </div>
+  <div class="hero-date">12 december</div>
+</div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Dominical, Costa Rica</div>
+
+    <h1 class="idiom-word">
+      <span class="accent">T</span>apa de dulce
+    </h1>
+
+    <p class="idiom-phonetic">Costaricaans Spaans &nbsp;·&nbsp; uitgesproken: "TA-pa de DOEL-se"</p>
+    <div class="idiom-line"></div>
+
+    <p class="idiom-meaning">
+      <em>Tapa de dulce</em>: rietsuiker in een blok.
+      Sap van het riet, ingekookt tot het in een mal hard wordt.
+      Elders heet het <em>panela</em>. Hier <em>tapa</em>: deksel.
+    </p>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>
+        Een bittere boon. Een zoete stengel.
+        Een zwarte kop.
+      </p>
+      <p>
+        De dag voor vertrek. Rustig aan.
+        Geen lijn, geen boot.
+        Drie gewassen, één tour.
+      </p>
+      <p>
+        Eerst de cacao.
+        Chocolade, maar niet zoals thuis.
+        Met fruit. Met kruiden.
+        Je weet nooit wat je krijgt.
+      </p>
+      <p>
+        Dan de koffie. Traditioneel gezet.
+        Het duurt even. Dat mag vandaag.
+      </p>
+      <p>
+        Dan het riet.
+        Daar komt de suiker uit.
+        Hier heet die <em>tapa de dulce</em>.
+      </p>
+      <p>
+        <em>Tapa</em>. Deksel.
+        Een deksel van zoet.
+      </p>
+      <p>
+        Een drankje van rietsuiker.
+        Met <em>limón dulce</em>, de zoete limoen van hier.
+        Zoet bij zoet. Toch fris.
+      </p>
+      <p>
+        Drie weken stond deze reis op het vuur.
+        Vandaag ging de deksel erop.
+        Gelukkig een zoete.
+      </p>
+    </div>
+
+    <figure class="weeg">
+      <svg viewBox="0 0 640 200" role="img" aria-label="Een weegschaal. Links een cacaovrucht, bitter. Rechts een blok tapa de dulce met een limoen, zoet. De balk wiegt zacht heen en weer.">
+        <line class="paal" x1="320" y1="64" x2="320" y2="176"/>
+        <line class="voet" x1="276" y1="178" x2="364" y2="178"/>
+        <g class="balk">
+          <line class="arm" x1="150" y1="60" x2="490" y2="60"/>
+          <g class="schaal schaal-l">
+            <line class="draad" x1="150" y1="60" x2="108" y2="116"/>
+            <line class="draad" x1="150" y1="60" x2="192" y2="116"/>
+            <g transform="rotate(-8 150 104)">
+              <ellipse class="bast" cx="150" cy="104" rx="27" ry="12"/>
+              <path class="rib" d="M126 101 Q150 96 174 101 M125 107 Q150 112 175 107"/>
+            </g>
+            <path class="pan" d="M104 116 Q150 138 196 116 Z"/>
+          </g>
+          <g class="schaal schaal-r">
+            <line class="draad" x1="490" y1="60" x2="448" y2="116"/>
+            <line class="draad" x1="490" y1="60" x2="532" y2="116"/>
+            <polygon class="blok" points="470,116 504,116 497,92 477,92"/>
+            <circle class="limon" cx="516" cy="109" r="6.5"/>
+            <path class="pan" d="M444 116 Q490 138 536 116 Z"/>
+          </g>
+        </g>
+        <polygon class="spil" points="312,72 328,72 320,57"/>
+        <text class="smaak" x="150" y="160" text-anchor="middle">bitter</text>
+        <text class="lbl" x="150" y="176" text-anchor="middle">cacao</text>
+        <text class="smaak" x="490" y="160" text-anchor="middle">zoet</text>
+        <text class="lbl" x="490" y="176" text-anchor="middle">tapa de dulce &middot; limón dulce</text>
+      </svg>
+      <figcaption>Bitter en zoet. Net in evenwicht.</figcaption>
+    </figure>
+
+    <blockquote class="reflection">
+      Een laatste dag is bitter en zoet tegelijk.
+      Daar hebben wij een woord voor.
+      Hier hebben ze er een blok voor.
+    </blockquote>
+  </section>
+
+  <section class="keywords-section">
+    <p class="keywords-label">Kernwoorden van de dag</p>
+    <div class="keywords">
+      <span class="kw">dag voor vertrek</span>
+      <span class="kw">rustig aan</span>
+      <span class="kw">cacao</span>
+      <span class="kw">koffie</span>
+      <span class="kw">suikerriet</span>
+      <span class="kw">chocolade</span>
+      <span class="kw">fruit en kruiden</span>
+      <span class="kw">traditionele koffie</span>
+      <span class="kw">tapa de dulce</span>
+      <span class="kw">limón dulce</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag19-guindar.html">&larr; Dag 19</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Dag 20 &nbsp;·&nbsp; 12 december</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
