@@ -16,6 +16,7 @@
 window.EXTRA_FOTOS = {
   // Costa Rica
   // 'cr-dag20': ['cr-dag20-2.jpg'],
+  'cr-dag21': [{ src: 'cr-dag21-2.jpg', bij: 'De restjes op' }],
 
   // Curaçao
   // 'dag3': ['dag3-2.jpg'],
