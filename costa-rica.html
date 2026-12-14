@@ -234,6 +234,7 @@
   .route-map .route-todo { fill: none; stroke: var(--ink-faint); stroke-width: 1.4; stroke-dasharray: 3 5; stroke-linejoin: round; stroke-linecap: round; }
   .route-map .stop-done { fill: var(--jungle); stroke: var(--paper); stroke-width: 1.5; }
   .route-map .stop-todo { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.2; }
+  .route-map .route-flight { fill: none; stroke: var(--jungle); stroke-width: 1.4; stroke-dasharray: 1 4; stroke-linecap: round; }
   .route-map .here-pulse { fill: var(--gold); opacity: 0.5; transform-box: fill-box; transform-origin: center; animation: hier 2.4s ease-out infinite; }
   .route-map .lbl { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-mid); }
   .route-map .lbl-todo { fill: var(--ink-soft); }
@@ -269,7 +270,7 @@
       Drie weken door Costa Rica, van San José via de jungle en de vulkanen
       naar de Pacifische kust. Elke dag één woord.
     </p>
-    <p class="trip-stats">Onderweg &nbsp;·&nbsp; 23 november – 14 december &nbsp;·&nbsp; 20 entries</p>
+    <p class="trip-stats">23 november – 14 december &nbsp;·&nbsp; 22 entries &nbsp;·&nbsp; incl. thuiskomst</p>
   </div>
 </header>
 
@@ -298,7 +299,7 @@
 
 <section class="route wrap" aria-labelledby="route-title">
   <figure class="route-map">
-    <svg viewBox="0 0 430 420" role="img" aria-label="Kaart van Costa Rica met de reisroute: San José, Tortuguero, Boca Tapada, La Fortuna, Rincón de la Vieja, Monteverde, Manuel Antonio, Sierpe, Drake Bay en Dominical zijn al bezocht. Op dag 21 terug naar het vliegveld bij San José.">
+    <svg viewBox="0 0 430 420" role="img" aria-label="Kaart van Costa Rica met de reisroute: San José, Tortuguero, Boca Tapada, La Fortuna, Rincón de la Vieja, Monteverde, Manuel Antonio, Sierpe, Drake Bay en Dominical zijn al bezocht. Op dag 21 terug naar het vliegveld bij San José, op dag 22 thuis in Nederland.">
       <text class="sea" x="318" y="58">Caribische Zee</text>
       <text class="sea" x="40" y="330">Stille Oceaan</text>
       <path class="land" d="M37.2,33.6 L46.8,16.8 L120.0,32.4 L156.0,32.4 L198.0,48.0 L216.0,67.2 L252.0,76.8 L279.6,50.4 L296.4,90.0 L318.0,126.0 L356.4,163.2 L378.0,198.0 L412.8,213.6 L404.4,228.0 L390.0,270.0 L378.0,288.0 L369.6,306.0 L374.4,354.0 L374.4,398.4 L354.0,360.0 L330.0,324.0 L324.0,348.0 L325.2,357.6 L294.0,354.0 L272.4,327.6 L276.0,300.0 L270.0,264.0 L220.8,230.4 L165.6,207.6 L140.4,165.6 L126.0,159.6 L114.0,144.0 L99.6,156.0 L120.0,180.0 L111.6,207.6 L106.8,214.8 L66.0,192.0 L42.0,174.0 L18.0,132.0 L30.0,90.0 L9.6,60.0 L30.0,48.0 Z"/>
@@ -333,8 +334,12 @@
       <circle class="stop-done" cx="261.6" cy="250.8" r="4"/>
       <text class="lbl" x="269.6" y="241.0" text-anchor="start">Dominical</text>
       <text class="lbl-day" x="269.6" y="252.0" text-anchor="start">dag 18–20</text>
-      <circle class="here-pulse" cx="218.4" cy="161.4" r="5"/>
+      <path class="route-flight" d="M218.4,161.4 Q300,110 418,118"/>
       <circle class="stop-done" cx="218.4" cy="161.4" r="4"/>
+      <circle class="here-pulse" cx="418" cy="118" r="5"/>
+      <circle class="stop-done" cx="418" cy="118" r="4"/>
+      <text class="lbl" x="414" y="140" text-anchor="end">naar huis</text>
+      <text class="lbl-day" x="414" y="151" text-anchor="end">dag 22</text>
       <text class="lbl" x="210.4" y="160.4" text-anchor="end">Vliegveld</text>
       <text class="lbl-day" x="210.4" y="171.4" text-anchor="end">dag 21</text>
     </svg>
@@ -637,6 +642,20 @@
       <h2 class="day-word">Nos juimos</h2>
       <p class="day-lang">Costaricaans Spaans · we zijn weg</p>
       <p class="day-excerpt">De laatste dag. Uitslapen, inpakken, met de auto naar het vliegveld. De restjes op, pura vida bij de gate, vertrek.</p>
+    </div>
+    <span class="day-go">Lees entry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="day" href="costarica-dag22-honk.html">
+    <div class="day-photo">
+      <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 5l1.5-2h3L15 5"/></svg></div>
+      <img src="images/cr-dag22.jpg" alt="Terug in Nederland, grijs en koud" onerror="this.style.display='none'">
+    </div>
+    <div class="day-body">
+      <p class="day-nr">Dag 22 &nbsp;·&nbsp; Thuis</p>
+      <h2 class="day-word">Honk</h2>
+      <p class="day-lang">Nederlands · de vrijplaats, de basis</p>
+      <p class="day-excerpt">Lange vlucht, geland. Snel door de douane, snel de koffers. Buiten grijs en koud. Snel naar huis, weer op honk.</p>
     </div>
     <span class="day-go">Lees entry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
