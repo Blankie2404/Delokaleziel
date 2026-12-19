@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De reis in tweeëntwintig woorden — Costa Rica, slot</title>
+<meta name="description" content="De Lokale Ziel — Costa Rica, slot: de hele reis in tweeëntwintig woorden, van diay tot honk.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="De Lokale Ziel">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="De reis in tweeëntwintig woorden — Costa Rica">
+<meta property="og:description" content="De hele reis in tweeëntwintig woorden, van diay tot honk.">
+<meta property="og:url" content="https://www.blankestein.nl/costarica-slot.html">
+<meta property="og:image" content="https://www.blankestein.nl/images/costa-rica-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Palet: het groen van de reis, papier, en tweeëntwintig dagkleuren */
+  :root {
+    --ink:       #16210f;
+    --ink-mid:   #324a22;
+    --ink-soft:  #5e7848;
+    --ink-faint: #aac090;
+    --paper:     #f7faf0;
+    --paper-2:   #ecf2dd;
+    --line:      #dde6cc;
+    --accent:    #1f7a4d;
+    --accent-deep: #0e4a2c;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+  .top {
+    max-width: 1200px; margin: 0 auto; padding: 2rem 2.5rem 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .top .serie { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+  .top .serie a { color: inherit; text-decoration: none; }
+  .top .dag-nr { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-mid); }
+
+  /* ── mozaïek: 22 tegels ── */
+  .mozaiek {
+    max-width: 1200px; margin: 1.5rem auto 0; padding: 0 2.5rem;
+    display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; row-gap: 1.4rem;
+  }
+  .tegel { display: flex; flex-direction: column; text-decoration: none; color: inherit; min-width: 0; }
+  .t-foto {
+    display: block; position: relative; aspect-ratio: 1 / 1.25; overflow: hidden;
+    background: var(--c); border-bottom: 3px solid var(--c);
+  }
+  .t-foto img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(0.85); transition: filter 0.4s ease, transform 0.6s ease;
+  }
+  .tegel:hover .t-foto img { filter: saturate(1.05); transform: scale(1.05); }
+  .t-dag { margin-top: 0.6rem; font-family: var(--sans); font-size: 0.54rem; letter-spacing: 0.18em; color: var(--ink-faint); }
+  .t-woord {
+    font-family: var(--serif); font-style: italic; font-size: 0.98rem; line-height: 1.1; color: var(--ink);
+    transition: color 0.2s ease; overflow-wrap: anywhere;
+  }
+  .tegel:hover .t-woord { color: var(--c); }
+
+  .banden { max-width: 1200px; margin: 2.5rem auto 0; padding: 0 2.5rem; }
+  .banden div { display: flex; height: 3px; }
+  .banden span { flex: 1; }
+
+  /* ── WOORDBLOK ── */
+  .idiom-section {
+    padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .idiom-section::before {
+    content: '22';
+    font-family: var(--serif); font-size: 24vw; font-style: italic; font-weight: 300;
+    color: var(--paper-2); position: absolute; right: 1rem; top: -1rem; line-height: 1;
+    pointer-events: none; user-select: none; z-index: 0;
+  }
+  .idiom-section > * { position: relative; z-index: 1; }
+
+  .locatie-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-deep); margin-bottom: 2.25rem;
+  }
+  .locatie-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+
+  .idiom-word {
+    font-family: var(--serif); font-size: clamp(2.6rem, 7.5vw, 4.6rem);
+    font-weight: 300; font-style: italic; line-height: 0.95; letter-spacing: -0.01em;
+  }
+  .idiom-word .accent { color: var(--accent); }
+
+  /* ── VERHAAL ── */
+  .narrative-section { padding: 3.5rem 0 2rem; }
+  .narrative-text {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.8; max-width: 580px;
+  }
+  .narrative-text p + p { margin-top: 1.5rem; }
+  .narrative-text em { color: var(--accent-deep); }
+
+  /* ── SIGNATUUR: het carreta-wiel, 22 spaken ── */
+  .wiel { margin: 3.5rem auto 1rem; max-width: 520px; }
+  .wiel svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .wiel .draai {
+    transform-origin: 300px 300px;
+    animation: rol 3.2s cubic-bezier(.3,.1,.2,1) 0.2s both;
+  }
+  .wiel .velg { fill: none; stroke: var(--ink-mid); stroke-width: 1.4; }
+  .wiel .velg.binnen { stroke: var(--line); stroke-width: 6; }
+  .wiel .spaak path {
+    fill: var(--c); stroke: var(--paper); stroke-width: 1;
+    opacity: 0; animation: in 0.4s ease-out forwards;
+    animation-delay: calc(0.25s + var(--i) * 0.07s);
+    transition: opacity 0.2s, transform 0.25s;
+    transform-origin: 300px 300px;
+  }
+  .wiel .spaak:hover path, .wiel .spaak:focus path { transform: scale(1.035); }
+  .wiel .spaak:focus { outline: none; }
+  .wiel .nr { font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; fill: var(--ink-soft); }
+  .wiel .naaf { fill: var(--paper); stroke: var(--ink-mid); stroke-width: 1.2; }
+  .wiel .ster { fill: var(--paper-2); stroke: var(--accent); stroke-width: 0.8; }
+  .wiel .mid-dag { font-family: var(--sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; fill: var(--ink-soft); }
+  .wiel .mid-woord { font-family: var(--serif); font-style: italic; font-size: 21px; fill: var(--ink); }
+  .wiel .mid-kort { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--ink-soft); }
+  .wiel figcaption {
+    margin-top: 1.25rem; text-align: center;
+    font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-soft);
+  }
+  @keyframes rol { from { transform: rotate(-120deg); } to { transform: rotate(0deg); } }
+  @keyframes in  { to { opacity: 1; } }
+
+  .zin {
+    margin: 2.5rem 0; padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.55;
+    color: var(--ink);
+  }
+  .zin span { white-space: nowrap; }
+  .zin .sep { color: var(--ink-faint); padding: 0 0.15em; }
+
+  .reflection {
+    margin: 2.5rem 0 2rem; padding: 1.75rem 0 1.75rem 1.5rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--ink-mid); line-height: 1.65;
+    max-width: 580px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 2.5rem 0; margin-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-serie { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--ink-soft); }
+  .footer-serie a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .footer-nav a {
+    color: var(--ink-soft); text-decoration: none; margin-right: 1rem;
+    font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .footer-nav a:hover { color: var(--accent-deep); }
+  .footer-date { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+
+  @media (max-width: 760px) {
+    .top, .mozaiek, .banden { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .mozaiek { gap: 3px; row-gap: 3px; }
+    .t-foto { aspect-ratio: 1 / 1.4; border-bottom-width: 2px; }
+    .t-dag, .t-woord { display: none; }
+    .page { padding: 0 1.25rem; }
+    .idiom-section::before { font-size: 42vw; }
+    .narrative-text { font-size: 1.1rem; }
+    .zin span { white-space: normal; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tegel:hover .t-foto img { transform: none; }
+    .wiel .draai { animation: none; }
+    .wiel .spaak path { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="serie"><a href="costa-rica.html">De Lokale Ziel &nbsp;·&nbsp; Costa Rica</a></span>
+  <span class="dag-nr">Slot</span>
+</div>
+
+<nav class="mozaiek" aria-label="De tweeëntwintig dagen">
+  <a class="tegel" href="costarica-dag1-diay.html" style="--c:#b8862e" title="Dag 1 — Diay">
+    <span class="t-foto"><img src="images/cr-dag1.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">1</span>
+    <span class="t-woord">Diay</span>
+  </a>
+  <a class="tegel" href="costarica-dag2-guarumo.html" style="--c:#a24a2c" title="Dag 2 — Guarumo">
+    <span class="t-foto"><img src="images/cr-dag2.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">2</span>
+    <span class="t-woord">Guarumo</span>
+  </a>
+  <a class="tegel" href="costarica-dag3-cano.html" style="--c:#2f6f52" title="Dag 3 — Caño">
+    <span class="t-foto"><img src="images/cr-dag3.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">3</span>
+    <span class="t-woord">Caño</span>
+  </a>
+  <a class="tegel" href="costarica-dag4-chorreado.html" style="--c:#6b4128" title="Dag 4 — Chorreado">
+    <span class="t-foto"><img src="images/cr-dag4.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">4</span>
+    <span class="t-woord">Chorreado</span>
+  </a>
+  <a class="tegel" href="costarica-dag5-jalon.html" style="--c:#9a5f1c" title="Dag 5 — Jalón">
+    <span class="t-foto"><img src="images/cr-dag5.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">5</span>
+    <span class="t-woord">Jalón</span>
+  </a>
+  <a class="tegel" href="costarica-dag6-pelo-de-gato.html" style="--c:#b8381a" title="Dag 6 — Pelo de gato">
+    <span class="t-foto"><img src="images/cr-dag6.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">6</span>
+    <span class="t-woord">Pelo de gato</span>
+  </a>
+  <a class="tegel" href="costarica-dag7-chante.html" style="--c:#6e2a1b" title="Dag 7 — Chante">
+    <span class="t-foto"><img src="images/cr-dag7.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">7</span>
+    <span class="t-woord">Chante</span>
+  </a>
+  <a class="tegel" href="costarica-dag8-rana-calzonuda.html" style="--c:#c23a1c" title="Dag 8 — Rana calzonuda">
+    <span class="t-foto"><img src="images/cr-dag8.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">8</span>
+    <span class="t-woord">Rana calzonuda</span>
+  </a>
+  <a class="tegel" href="costarica-dag9-puente-de-hamaca.html" style="--c:#4f7a2e" title="Dag 9 — Puente de hamaca">
+    <span class="t-foto"><img src="images/cr-dag9.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">9</span>
+    <span class="t-woord">Puente de hamaca</span>
+  </a>
+  <a class="tegel" href="costarica-dag10-poza.html" style="--c:#2f6f66" title="Dag 10 — Poza">
+    <span class="t-foto"><img src="images/cr-dag10.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">10</span>
+    <span class="t-woord">Poza</span>
+  </a>
+  <a class="tegel" href="costarica-dag11-pasacalle.html" style="--c:#b0283a" title="Dag 11 — Pasacalle">
+    <span class="t-foto"><img src="images/cr-dag11.jpg" alt="" loading="eager" onerror="this.style.display='none'"></span>
+    <span class="t-dag">11</span>
+    <span class="t-woord">Pasacalle</span>
+  </a>
+  <a class="tegel" href="costarica-dag12-martilla.html" style="--c:#a8711a" title="Dag 12 — Martilla">
+    <span class="t-foto"><img src="images/cr-dag12.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">12</span>
+    <span class="t-woord">Martilla</span>
+  </a>
+  <a class="tegel" href="costarica-dag13-lagarto.html" style="--c:#6b7a3a" title="Dag 13 — Lagarto">
+    <span class="t-foto"><img src="images/cr-dag13.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">13</span>
+    <span class="t-woord">Lagarto</span>
+  </a>
+  <a class="tegel" href="costarica-dag14-bochorno.html" style="--c:#b4482a" title="Dag 14 — Bochorno">
+    <span class="t-foto"><img src="images/cr-dag14.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">14</span>
+    <span class="t-woord">Bochorno</span>
+  </a>
+  <a class="tegel" href="costarica-dag15-presa.html" style="--c:#2a6f97" title="Dag 15 — Presa">
+    <span class="t-foto"><img src="images/cr-dag15.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">15</span>
+    <span class="t-woord">Presa</span>
+  </a>
+  <a class="tegel" href="costarica-dag16-madrugon.html" style="--c:#c4622d" title="Dag 16 — Madrugón">
+    <span class="t-foto"><img src="images/cr-dag16.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">16</span>
+    <span class="t-woord">Madrugón</span>
+  </a>
+  <a class="tegel" href="costarica-dag17-correntada.html" style="--c:#1f7480" title="Dag 17 — Correntada">
+    <span class="t-foto"><img src="images/cr-dag17.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">17</span>
+    <span class="t-woord">Correntada</span>
+  </a>
+  <a class="tegel" href="costarica-dag18-chunche.html" style="--c:#4b6c3b" title="Dag 18 — Chunche">
+    <span class="t-foto"><img src="images/cr-dag18.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">18</span>
+    <span class="t-woord">Chunche</span>
+  </a>
+  <a class="tegel" href="costarica-dag19-guindar.html" style="--c:#d0631f" title="Dag 19 — Guindar">
+    <span class="t-foto"><img src="images/cr-dag19.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">19</span>
+    <span class="t-woord">Guindar</span>
+  </a>
+  <a class="tegel" href="costarica-dag20-tapa-de-dulce.html" style="--c:#b8742a" title="Dag 20 — Tapa de dulce">
+    <span class="t-foto"><img src="images/cr-dag20.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">20</span>
+    <span class="t-woord">Tapa de dulce</span>
+  </a>
+  <a class="tegel" href="costarica-dag21-nos-juimos.html" style="--c:#34507a" title="Dag 21 — Nos juimos">
+    <span class="t-foto"><img src="images/cr-dag21.jpg" alt="" style="object-position:50% 12%" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">21</span>
+    <span class="t-woord">Nos juimos</span>
+  </a>
+  <a class="tegel" href="costarica-dag22-honk.html" style="--c:#4a5a6c" title="Dag 22 — Honk">
+    <span class="t-foto"><img src="images/cr-dag22.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+    <span class="t-dag">22</span>
+    <span class="t-woord">Honk</span>
+  </a>
+</nav>
+
+<div class="banden" aria-hidden="true"><div><span style="background:#b8862e"></span><span style="background:#a24a2c"></span><span style="background:#2f6f52"></span><span style="background:#6b4128"></span><span style="background:#9a5f1c"></span><span style="background:#b8381a"></span><span style="background:#6e2a1b"></span><span style="background:#c23a1c"></span><span style="background:#4f7a2e"></span><span style="background:#2f6f66"></span><span style="background:#b0283a"></span><span style="background:#a8711a"></span><span style="background:#6b7a3a"></span><span style="background:#b4482a"></span><span style="background:#2a6f97"></span><span style="background:#c4622d"></span><span style="background:#1f7480"></span><span style="background:#4b6c3b"></span><span style="background:#d0631f"></span><span style="background:#b8742a"></span><span style="background:#34507a"></span><span style="background:#4a5a6c"></span></div></div>
+
+<main class="page">
+
+  <section class="idiom-section">
+    <div class="locatie-tag">Costa Rica en thuis &nbsp;·&nbsp; 23 november – 14 december</div>
+    <h1 class="idiom-word"><span class="accent">D</span>e reis in tweeëntwintig woorden</h1>
+  </section>
+
+  <section class="narrative-section">
+    <div class="narrative-text">
+      <p>Tweeëntwintig dagen. Tweeëntwintig woorden.
+        Niet de wereld rond in tachtig dagen.
+        Eén land, drie weken, en terug.</p>
+      <p>Lees ze los en het zijn losse dagen.
+        Jungle, vulkaan, nevelwoud, kust.
+        Lees ze achter elkaar en het wordt één lange zin.</p>
+    </div>
+
+    <figure class="wiel">
+      <svg viewBox="0 0 600 600" role="group" aria-label="Het wiel van een carreta met tweeëntwintig spaken, één per dag. Elke spaak linkt naar de entry van die dag.">
+        <g class="draai">
+          <circle class="velg" cx="300" cy="300" r="244"/>
+          <circle class="velg binnen" cx="300" cy="300" r="240"/>
+          <a href="costarica-dag1-diay.html" class="spaak" data-n="1" data-w="Diay" data-k="tja" style="--c:#b8862e;--i:0"><path d="M302.8 64.0 A236 236 0 0 1 363.8 72.8 L325.9 207.6 A96 96 0 0 0 301.2 204.0 Z"/><title>Dag 1 — Diay</title></a><a href="costarica-dag2-guarumo.html" class="spaak" data-n="2" data-w="Guarumo" data-k="wat eerst terugkomt" style="--c:#a24a2c;--i:1"><path d="M369.2 74.4 A236 236 0 0 1 425.2 99.9 L350.9 218.6 A96 96 0 0 0 328.1 208.2 Z"/><title>Dag 2 — Guarumo</title></a><a href="costarica-dag3-cano.html" class="spaak" data-n="3" data-w="Caño" data-k="smal water" style="--c:#2f6f52;--i:2"><path d="M430.0 103.0 A236 236 0 0 1 476.5 143.3 L371.8 236.3 A96 96 0 0 0 352.9 219.9 Z"/><title>Dag 3 — Caño</title></a><a href="costarica-dag4-chorreado.html" class="spaak" data-n="4" data-w="Chorreado" data-k="koffie door een zakje" style="--c:#6b4128;--i:3"><path d="M480.2 147.6 A236 236 0 0 1 513.5 199.4 L386.8 259.1 A96 96 0 0 0 373.3 238.0 Z"/><title>Dag 4 — Chorreado</title></a><a href="costarica-dag5-jalon.html" class="spaak" data-n="5" data-w="Jalón" data-k="een lift" style="--c:#9a5f1c;--i:4"><path d="M515.8 204.5 A236 236 0 0 1 533.2 263.6 L394.9 285.2 A96 96 0 0 0 387.8 261.2 Z"/><title>Dag 5 — Jalón</title></a><a href="costarica-dag6-pelo-de-gato.html" class="spaak" data-n="6" data-w="Pelo de gato" data-k="motregen" style="--c:#b8381a;--i:5"><path d="M534.0 269.2 A236 236 0 0 1 534.0 330.8 L395.2 312.5 A96 96 0 0 0 395.2 287.5 Z"/><title>Dag 6 — Pelo de gato</title></a><a href="costarica-dag7-chante.html" class="spaak" data-n="7" data-w="Chante" data-k="thuis" style="--c:#6e2a1b;--i:6"><path d="M533.2 336.4 A236 236 0 0 1 515.8 395.5 L387.8 338.8 A96 96 0 0 0 394.9 314.8 Z"/><title>Dag 7 — Chante</title></a><a href="costarica-dag8-rana-calzonuda.html" class="spaak" data-n="8" data-w="Rana calzonuda" data-k="kikker met broek" style="--c:#c23a1c;--i:7"><path d="M513.5 400.6 A236 236 0 0 1 480.2 452.4 L373.3 362.0 A96 96 0 0 0 386.8 340.9 Z"/><title>Dag 8 — Rana calzonuda</title></a><a href="costarica-dag9-puente-de-hamaca.html" class="spaak" data-n="9" data-w="Puente de hamaca" data-k="hangbrug" style="--c:#4f7a2e;--i:8"><path d="M476.5 456.7 A236 236 0 0 1 430.0 497.0 L352.9 380.1 A96 96 0 0 0 371.8 363.7 Z"/><title>Dag 9 — Puente de hamaca</title></a><a href="costarica-dag10-poza.html" class="spaak" data-n="10" data-w="Poza" data-k="poel" style="--c:#2f6f66;--i:9"><path d="M425.2 500.1 A236 236 0 0 1 369.2 525.6 L328.1 391.8 A96 96 0 0 0 350.9 381.4 Z"/><title>Dag 10 — Poza</title></a><a href="costarica-dag11-pasacalle.html" class="spaak" data-n="11" data-w="Pasacalle" data-k="optocht" style="--c:#b0283a;--i:10"><path d="M363.8 527.2 A236 236 0 0 1 302.8 536.0 L301.2 396.0 A96 96 0 0 0 325.9 392.4 Z"/><title>Dag 11 — Pasacalle</title></a><a href="costarica-dag12-martilla.html" class="spaak" data-n="12" data-w="Martilla" data-k="honingbeer" style="--c:#a8711a;--i:11"><path d="M297.2 536.0 A236 236 0 0 1 236.2 527.2 L274.1 392.4 A96 96 0 0 0 298.8 396.0 Z"/><title>Dag 12 — Martilla</title></a><a href="costarica-dag13-lagarto.html" class="spaak" data-n="13" data-w="Lagarto" data-k="krokodil" style="--c:#6b7a3a;--i:12"><path d="M230.8 525.6 A236 236 0 0 1 174.8 500.1 L249.1 381.4 A96 96 0 0 0 271.9 391.8 Z"/><title>Dag 13 — Lagarto</title></a><a href="costarica-dag14-bochorno.html" class="spaak" data-n="14" data-w="Bochorno" data-k="hitte" style="--c:#b4482a;--i:13"><path d="M170.0 497.0 A236 236 0 0 1 123.5 456.7 L228.2 363.7 A96 96 0 0 0 247.1 380.1 Z"/><title>Dag 14 — Bochorno</title></a><a href="costarica-dag15-presa.html" class="spaak" data-n="15" data-w="Presa" data-k="file" style="--c:#2a6f97;--i:14"><path d="M119.8 452.4 A236 236 0 0 1 86.5 400.6 L213.2 340.9 A96 96 0 0 0 226.7 362.0 Z"/><title>Dag 15 — Presa</title></a><a href="costarica-dag16-madrugon.html" class="spaak" data-n="16" data-w="Madrugón" data-k="vroeg op" style="--c:#c4622d;--i:15"><path d="M84.2 395.5 A236 236 0 0 1 66.8 336.4 L205.1 314.8 A96 96 0 0 0 212.2 338.8 Z"/><title>Dag 16 — Madrugón</title></a><a href="costarica-dag17-correntada.html" class="spaak" data-n="17" data-w="Correntada" data-k="stroming" style="--c:#1f7480;--i:16"><path d="M66.0 330.8 A236 236 0 0 1 66.0 269.2 L204.8 287.5 A96 96 0 0 0 204.8 312.5 Z"/><title>Dag 17 — Correntada</title></a><a href="costarica-dag18-chunche.html" class="spaak" data-n="18" data-w="Chunche" data-k="je spullen" style="--c:#4b6c3b;--i:17"><path d="M66.8 263.6 A236 236 0 0 1 84.2 204.5 L212.2 261.2 A96 96 0 0 0 205.1 285.2 Z"/><title>Dag 18 — Chunche</title></a><a href="costarica-dag19-guindar.html" class="spaak" data-n="19" data-w="Guindar" data-k="hangen" style="--c:#d0631f;--i:18"><path d="M86.5 199.4 A236 236 0 0 1 119.8 147.6 L226.7 238.0 A96 96 0 0 0 213.2 259.1 Z"/><title>Dag 19 — Guindar</title></a><a href="costarica-dag20-tapa-de-dulce.html" class="spaak" data-n="20" data-w="Tapa de dulce" data-k="suiker in een blok" style="--c:#b8742a;--i:19"><path d="M123.5 143.3 A236 236 0 0 1 170.0 103.0 L247.1 219.9 A96 96 0 0 0 228.2 236.3 Z"/><title>Dag 20 — Tapa de dulce</title></a><a href="costarica-dag21-nos-juimos.html" class="spaak" data-n="21" data-w="Nos juimos" data-k="we zijn weg" style="--c:#34507a;--i:20"><path d="M174.8 99.9 A236 236 0 0 1 230.8 74.4 L271.9 208.2 A96 96 0 0 0 249.1 218.6 Z"/><title>Dag 21 — Nos juimos</title></a><a href="costarica-dag22-honk.html" class="spaak" data-n="22" data-w="Honk" data-k="thuis" style="--c:#4a5a6c;--i:21"><path d="M236.2 72.8 A236 236 0 0 1 297.2 64.0 L298.8 204.0 A96 96 0 0 0 274.1 207.6 Z"/><title>Dag 22 — Honk</title></a>
+          <g aria-hidden="true">
+            <polygon class="ster" points="300.0,208.0 310.2,228.7 325.9,211.7 329.9,234.5 349.7,222.6 347.1,245.6 369.5,239.8 360.6,261.1 383.7,261.8 369.1,279.7 391.1,286.9 372.0,300.0 391.1,313.1 369.1,320.3 383.7,338.2 360.6,338.9 369.5,360.2 347.1,354.4 349.7,377.4 329.9,365.5 325.9,388.3 310.2,371.3 300.0,392.0 289.8,371.3 274.1,388.3 270.1,365.5 250.3,377.4 252.9,354.4 230.5,360.2 239.4,338.9 216.3,338.2 230.9,320.3 208.9,313.1 228.0,300.0 208.9,286.9 230.9,279.7 216.3,261.8 239.4,261.1 230.5,239.8 252.9,245.6 250.3,222.6 270.1,234.5 274.1,211.7 289.8,228.7"/>
+          </g>
+        </g>
+        <g class="nr" aria-hidden="true"><text x="336.4" y="50.6" text-anchor="middle">1</text><text x="406.3" y="71.1" text-anchor="middle">2</text><text x="467.6" y="110.5" text-anchor="middle">3</text><text x="515.4" y="165.6" text-anchor="middle">4</text><text x="545.6" y="231.9" text-anchor="middle">5</text><text x="556.0" y="304.0" text-anchor="middle">6</text><text x="545.6" y="376.1" text-anchor="middle">7</text><text x="515.4" y="442.4" text-anchor="middle">8</text><text x="467.6" y="497.5" text-anchor="middle">9</text><text x="406.3" y="536.9" text-anchor="middle">10</text><text x="336.4" y="557.4" text-anchor="middle">11</text><text x="263.6" y="557.4" text-anchor="middle">12</text><text x="193.7" y="536.9" text-anchor="middle">13</text><text x="132.4" y="497.5" text-anchor="middle">14</text><text x="84.6" y="442.4" text-anchor="middle">15</text><text x="54.4" y="376.1" text-anchor="middle">16</text><text x="44.0" y="304.0" text-anchor="middle">17</text><text x="54.4" y="231.9" text-anchor="middle">18</text><text x="84.6" y="165.6" text-anchor="middle">19</text><text x="132.4" y="110.5" text-anchor="middle">20</text><text x="193.7" y="71.1" text-anchor="middle">21</text><text x="263.6" y="50.6" text-anchor="middle">22</text></g>
+        <circle class="velg" cx="300" cy="300" r="270" stroke-dasharray="1 6" aria-hidden="true"/>
+        <g aria-hidden="true">
+          <circle class="naaf" cx="300" cy="300" r="64"/>
+          <text class="mid-dag" id="m-dag" x="300" y="296" text-anchor="middle">22</text>
+          <text class="mid-kort" id="m-kort" x="300" y="312" text-anchor="middle">spaken</text>
+        </g>
+      </svg>
+      <figcaption id="m-cap">Het wiel van een carreta, de beschilderde ossenkar. Eén spaak per dag.</figcaption>
+    </figure>
+
+    <p class="zin">
+      <span>Tja.</span> <span>Wat eerst terugkomt.</span> <span>Smal water.</span> <span>Koffie door een zakje.</span> <span>Een lift.</span> <span>Motregen.</span> <span>Even thuis.</span> <span>Een kikker met een broek aan.</span> <span>Een brug als een hangmat.</span> <span>Een poel.</span> <span>Muziek door de straat.</span> <span>Een honingbeer.</span> <span>Een krokodil.</span> <span>Hitte.</span> <span>File.</span> <span>Vroeg op.</span> <span>Stroming.</span> <span>Je spullen.</span> <span>Hangen.</span> <span>Suiker in een blok.</span> <span>We zijn weg.</span> <span class="sep">—</span> <span>Honk.</span>
+    </p>
+
+    <div class="narrative-text">
+      <p>Eenentwintig woorden Spaans. Eén woord Nederlands.
+        Twee keer staat er <em>thuis</em> in.
+        Op dag zeven was het <em>chante</em>. Op dag tweeëntwintig was het <em>honk</em>.</p>
+      <p>Het eerste thuis was geleend.
+        Het tweede had de sleutel al in de deur.</p>
+    </div>
+
+    <blockquote class="reflection">
+      Het begon met <em>diay</em>, een schouderophalen.
+      Het eindigde met <em>honk</em>, één lettergreep.
+      Daartussen een wiel met tweeëntwintig spaken.
+      Het draait nog even na.
+    </blockquote>
+  </section>
+
+  <footer>
+    <span class="footer-serie"><a href="costa-rica.html">De Lokale Ziel &mdash; Costa Rica</a></span>
+    <span class="footer-nav"><a href="costarica-dag22-honk.html">&larr; Dag 22</a><a href="woorden.html">Woordenlijst</a></span>
+    <span class="footer-date">Costa Rica &nbsp;·&nbsp; Slot</span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var dag = document.getElementById('m-dag'), kort = document.getElementById('m-kort'), cap = document.getElementById('m-cap');
+    var capTekst = cap.textContent;
+    document.querySelectorAll('.spaak').forEach(function (s) {
+      function toon() {
+        dag.textContent = 'Dag ' + s.dataset.n;
+        kort.textContent = s.dataset.k;
+        cap.textContent = s.dataset.w;
+      }
+      function terug() { dag.textContent = '22'; kort.textContent = 'spaken'; cap.textContent = capTekst; }
+      s.addEventListener('mouseenter', toon); s.addEventListener('focus', toon);
+      s.addEventListener('mouseleave', terug); s.addEventListener('blur', terug);
+    });
+  })();
+</script>
+</body>
+</html>

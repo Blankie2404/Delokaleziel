@@ -254,6 +254,14 @@
   .footer-mark svg { display: block; width: 100%; height: auto; }
   .site-footer .footer-mark:hover { color: var(--ink); }
   .site-footer { --sun: var(--jungle); }
+  /* slot */
+  .slot { display: block; margin: 3rem 0 4rem; padding: 2.25rem 0 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .slot-label { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+  .slot-titel { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin: 0.4rem 0 1rem; }
+  .slot-banden { display: flex; height: 3px; max-width: 420px; margin-bottom: 1rem; }
+  .slot-banden span { flex: 1; }
+  .slot-go { font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .slot:hover .slot-go, .slot:hover .slot-titel { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -658,6 +666,13 @@
       <p class="day-excerpt">Lange vlucht, geland. Snel door de douane, snel de koffers. Buiten grijs en koud. Snel naar huis, weer op honk.</p>
     </div>
     <span class="day-go">Lees entry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <a class="slot" href="costarica-slot.html">
+    <span class="slot-label">Slot</span>
+    <span class="slot-titel">De reis in tweeëntwintig woorden</span>
+    <span class="slot-banden" aria-hidden="true"><span style="background:#b8862e"></span><span style="background:#a24a2c"></span><span style="background:#2f6f52"></span><span style="background:#6b4128"></span><span style="background:#9a5f1c"></span><span style="background:#b8381a"></span><span style="background:#6e2a1b"></span><span style="background:#c23a1c"></span><span style="background:#4f7a2e"></span><span style="background:#2f6f66"></span><span style="background:#b0283a"></span><span style="background:#a8711a"></span><span style="background:#6b7a3a"></span><span style="background:#b4482a"></span><span style="background:#2a6f97"></span><span style="background:#c4622d"></span><span style="background:#1f7480"></span><span style="background:#4b6c3b"></span><span style="background:#d0631f"></span><span style="background:#b8742a"></span><span style="background:#34507a"></span><span style="background:#4a5a6c"></span></span>
+    <span class="slot-go">Lees het slot &rarr;</span>
   </a>
 
 </main>
